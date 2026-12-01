@@ -1,1165 +1,1208 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anderson - Resume</title>
-    <!-- Metadata-->
-    <meta name="author" content="Anderson">
-    <meta name="Dc.title" content="Anderson">
-    <meta name="Description" content="">
-    <meta name="copyright" content="Anderson">
-    <!-- Favicon icon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="media/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="media/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="media/favicon/favicon-16x16.png">
-    <link rel="manifest" href="media/favicon/site.webmanifest">
-    <link rel="mask-icon" href="media/favicon/safari-pinned-tab.svg" color="#5bbad5">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
-    <!-- Stylesheets -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- ===== EMBEDDED STYLES ===== -->
-    <style>
-        /* ──────────────────────────────────────
-           CSS VARIABLES — CLEAN WHITE + CHARCOAL
-        ────────────────────────────────────── */
-        :root {
-            --white: #f0f0f0;
-            --snow: #fafafa;
-            --cloud: #f5f5f5;
-            --silk: #eeeeee;
-            --silver: #d4d4d4;
-            --slate: #a3a3a3;
-            --graphite: #323131;
-            --charcoal: #404040;
-            --ink: #171717;
-            --accent: #059669;
-            --accent-soft: rgba(5, 150, 105, 0.08);
-            --accent-mid: rgba(5, 150, 105, 0.15);
-            --radius-sm: 12px;
-            --radius-md: 16px;
-            --radius-lg: 24px;
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
-            --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
-            --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
-            --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        [data-theme="dark"] {
-            --white: #0a0a0a;
-            --snow: #111111;
-            --cloud: #171717;
-            --silk: #1e1e1e;
-            --silver: #333333;
-            --slate: #666666;
-            --graphite: #e0dcdc;
-            --charcoal: #cccccc;
-            --ink: #f5f5f5;
-            --accent: #34d399;
-            --accent-soft: rgba(52, 211, 153, 0.08);
-            --accent-mid: rgba(52, 211, 153, 0.12);
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
-            --shadow-md: 0 4px 20px rgba(0,0,0,0.3);
-            --shadow-lg: 0 12px 40px rgba(0,0,0,0.4);
-        }
-
-        /* ──────────────────────────────────────
-           RESET & BASE
-        ────────────────────────────────────── */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; overflow-x: hidden; }
-
-        body#bodyPage {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: var(--white);
-            color: var(--ink);
-            transition: background 0.5s var(--ease), color 0.5s var(--ease);
-            line-height: 1.6;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--silver); border-radius: 50px; }
-
-        /* ──────────────────────────────────────
-           LAYOUT WRAPPER — Max width constraint
-        ────────────────────────────────────── */
-        .layout-wrap {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* ──────────────────────────────────────
-           HEADER — Minimal top bar
-        ────────────────────────────────────── */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(255,255,255,0.85);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1px solid var(--silk);
-            transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
-        }
-
-        [data-theme="dark"] header {
-            background: rgba(10,10,10,0.88);
-            border-bottom-color: var(--silk);
-        }
-
-        .dark-cont { padding: 0; }
-
-        .dark-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 0.65rem 2rem;
-        }
-
-        .dark-wrapper button#dark {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--cloud);
-            border: 1px solid var(--silk);
-            border-radius: 50px;
-            padding: 7px 16px;
-            cursor: pointer;
-            transition: all 0.3s var(--ease);
-            color: var(--ink);
-            font-size: 0.9rem;
-        }
-        .dark-wrapper button#dark:hover {
-            background: var(--accent-soft);
-            border-color: var(--accent);
-        }
-        .dark-wrapper button#dark span:first-child { color: #f59e0b; }
-        .dark-wrapper button#dark span:last-child { color: var(--slate); }
-
-        /* ──────────────────────────────────────
-           HERO (sec1) — Split layout
-        ────────────────────────────────────── */
-        .sec1 {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 7rem 2rem 3rem;
-            background: var(--white);
-            position: relative;
-        }
-
-        /* Subtle dot grid pattern */
-        .sec1::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(circle, var(--silver) 1px, transparent 1px);
-            background-size: 32px 32px;
-            opacity: 0.3;
-            pointer-events: none;
-        }
-
-        .title {
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-            margin-bottom: 2rem;
-            position: relative;
-            z-index: 1;
-            animation: slideUp 0.8s var(--ease) both;
-        }
-
-        .case {
-            width: 56px; height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: var(--radius-sm);
-            background: var(--ink);
-            color: var(--white);
-            font-size: 1.25rem;
-            flex-shrink: 0;
-        }
-
-        [data-theme="dark"] .case { background: var(--charcoal); color: var(--white); }
-
-        .dyd h1 {
-            font-size: clamp(1.5rem, 3.5vw, 2.2rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            color: var(--ink);
-            margin: 0;
-            line-height: 1.2;
-        }
-
-        .arrow-down {
-            position: relative;
-            z-index: 1;
-            margin-bottom: 3rem;
-            animation: slideUp 0.9s var(--ease) 0.15s both;
-        }
-
-        .arrow-container {
-            font-size: 1.6rem;
-            color: var(--slate);
-            cursor: pointer;
-            animation: gentleBounce 3s ease-in-out infinite;
-            transition: color 0.3s;
-        }
-        .arrow-container:hover { color: var(--accent); }
-
-        @keyframes gentleBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(8px); }
-        }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ──────────────────────────────────────
-           SKILLS & INFO — Bento Grid layout
-        ────────────────────────────────────── */
-        .skills-and-info-sec {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 960px;
-            animation: slideUp 1s var(--ease) 0.3s both;
-        }
-
-        .skifc { max-width: 100%; padding: 0; }
-        .skifc > .row { gap: 0; }
-
-        @media (min-width: 769px) {
-            .skifc > .row { display: flex; gap: 2rem; }
-            .skifc .skills-title { flex: 0 0 42%; }
-            .skifc .info-title { flex: 1; }
-        }
-
-        .skills-title, .info-title {
-            background: var(--snow);
-            border: 1px solid var(--silk);
-            border-radius: var(--radius-lg);
-            padding: 2rem;
-            margin-bottom: 1.25rem;
-            transition: all 0.4s var(--ease);
-        }
-
-        .skills-title:hover, .info-title:hover {
-            box-shadow: var(--shadow-md);
-            border-color: var(--silver);
-        }
-
-        .skills-title h2, .info-title h2 {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--slate);
-            margin-bottom: 1.25rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid var(--silk);
-        }
-
-        .skills-title h2 span, .info-title h2 span {
-            color: var(--accent);
-        }
-
-        .skills-lyst ul, .info-lyst ul {
-            list-style: none;
-            padding: 0; margin: 0;
-        }
-
-        .skills-lyst ul {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .skills-lyst ul li {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: var(--charcoal);
-            background: var(--cloud);
-            border: 1px solid var(--silk);
-            transition: all 0.3s var(--ease);
-            cursor: default;
-        }
-
-        .skills-lyst ul li:hover {
-            background: var(--accent-soft);
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .skills-lyst ul li .fa-cog {
-            font-size: 0.65rem;
-            color: var(--slate);
-            transition: all 0.4s var(--ease);
-        }
-        .skills-lyst ul li:hover .fa-cog {
-            color: var(--accent);
-            transform: rotate(180deg);
-        }
-
-        .info-lyst ul li {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.65rem 0;
-            font-size: 0.9rem;
-            color: var(--graphite);
-        }
-        .info-lyst ul li + li { border-top: 1px solid var(--silk); }
-        .info-lyst ul li i { color: var(--accent); font-size: 0.8rem; }
-        .info-lyst ul li p {
-            margin: 0;
-            font-weight: 600;
-            color: var(--ink);
-        }
-        .info-lyst ul li a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            transition: opacity 0.3s;
-        }
-        .info-lyst ul li a:hover { opacity: 0.7; }
-        .info-lyst ul li a u {
-            text-decoration: none;
-            border-bottom: 1.5px solid currentColor;
-            padding-bottom: 1px;
-        }
-
-        /* Plus icon */
-        .plus { margin-top: 1.25rem; text-align: center; }
-
-        .plus i {
-            font-size: 1.8rem;
-            color: var(--slate);
-            cursor: pointer;
-            transition: all 0.3s var(--ease);
-        }
-        .plus i:hover {
-            color: var(--accent);
-            transform: scale(1.15) rotate(90deg);
-        }
-
-        /* ──────────────────────────────────────
-           MODAL — Minimal glassmorphism
-        ────────────────────────────────────── */
-        .my-modal-wrapper {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 1rem;
-        }
-        .my-modal-wrapper.active {
-            display: flex;
-            animation: fadeIn 0.25s var(--ease);
-        }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        .my-modal {
-            background: var(--white);
-            border-radius: var(--radius-lg);
-            width: 100%;
-            max-width: 640px;
-            max-height: 85vh;
-            overflow-y: auto;
-            box-shadow: 0 24px 80px rgba(0,0,0,0.15);
-            animation: modalUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            border: 1px solid var(--silk);
-        }
-
-        @keyframes modalUp {
-            from { opacity: 0; transform: translateY(30px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .my-modal-header { padding: 1.5rem 2rem 1rem; border-bottom: 1px solid var(--silk); }
-
-        .my-modal-h-title h2 {
-            margin: 0;
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--ink);
-        }
-
-        .my-modal-h-close {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-        }
-
-        .my-modal-h-close button {
-            background: var(--cloud);
-            border: 1px solid var(--silk);
-            border-radius: 10px;
-            width: 36px; height: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 0.95rem;
-            color: var(--graphite);
-            transition: all 0.3s var(--ease);
-        }
-        .my-modal-h-close button:hover {
-            background: var(--ink);
-            color: var(--white);
-            border-color: var(--ink);
-        }
-
-        .sk-con { padding: 1.5rem 2rem; }
-
-        .sk-lyst ul { list-style: none; padding: 0; margin: 0; }
-
-        .sk-lyst ul li {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 0;
-            font-size: 0.88rem;
-            font-weight: 500;
-            color: var(--charcoal);
-            transition: all 0.3s var(--ease);
-        }
-        .sk-lyst ul li + li { border-top: 1px solid var(--cloud); }
-        .sk-lyst ul li .fa-cog { color: var(--accent); font-size: 0.7rem; }
-        .sk-lyst ul li:hover { padding-left: 8px; color: var(--accent); }
-
-        .my-modal-footer { padding: 0.75rem 2rem; border-top: 1px solid var(--silk); min-height: 8px; }
-
-        /* ──────────────────────────────────────
-           WHO AM I — Left-aligned editorial
-        ────────────────────────────────────── */
-        .sec-1-5 {
-            padding: 2rem 2rem;
-            background: var(--white);
-        }
-
-        .sec-1-5 > .container { max-width: 960px; }
-
-        .who { margin-bottom: 2rem; }
-
-        .h2-back h2 {
-            font-size: clamp(1.6rem, 3vw, 2rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            color: var(--ink);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .h2-back h2::before {
-            content: '';
-            display: inline-block;
-            width: 40px;
-            height: 3px;
-            background: var(--accent);
-            border-radius: 50px;
-            flex-shrink: 0;
-        }
-
-        .text-1 { max-width: 800px; }
-
-        .text-1 p {
-            font-size: 0.95rem;
-            line-height: 1.85;
-            text-align: justify;
-            color: var(--graphite);
-        }
-
-        .text-1 .profsn {
-            color: var(--ink);
-            font-weight: 600;
-        }
-
-        /* ──────────────────────────────────────
-           ICONS — Horizontal strip
-        ────────────────────────────────────── */
-        .icons {
-            padding: 0.5rem 0;
-            background: var(--white);
-        }
-
-        .icons > .container { max-width: 960px; }
-
-        .icon {
-            display: flex;
-            justify-content: center;
-            padding: 1.5rem;
-        }
-
-        .icon img {
-            width: 64px; height: 64px;
-            object-fit: contain;
-            opacity: 0.35;
-            filter: grayscale(100%);
-            transition: all 0.5s var(--ease);
-        }
-        [data-theme="dark"] .icon img { filter: grayscale(100%) invert(1); opacity: 0.25; }
-
-        .icon:hover img {
-            opacity: 0.8;
-            filter: grayscale(0%);
-            transform: translateY(-4px);
-        }
-        [data-theme="dark"] .icon:hover img {
-            filter: invert(1) grayscale(0%);
-            opacity: 0.6;
-        }
-
-        /* ──────────────────────────────────────
-           WORK EXPERIENCE — Timeline style
-        ────────────────────────────────────── */
-        .sec2 {
-            padding: 3rem 2rem;
-            background: var(--white);
-        }
-
-        .sec2 > .container { max-width: 960px; }
-
-        .employ-title {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .right-arrow i {
-            font-size: 1.2rem;
-            color: var(--accent);
-        }
-
-        .employment-title h2 {
-            font-size: clamp(1.6rem, 3vw, 2rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            margin: 0;
-            color: var(--ink);
-        }
-
-        .employment-title h2 span { color: var(--accent); }
-
-        /* Timeline line on left */
-        .sec2 .col-sm-12.col-md-12 {
-            position: relative;
-            padding-left: 2rem;
-        }
-
-        .sec2 .col-sm-12.col-md-12::before {
-            content: '';
-            position: absolute;
-            left: 4px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--silk);
-        }
-
-        .feed {
-            background: var(--snow);
-            border: 1px solid var(--silk);
-            border-radius: var(--radius-md);
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            transition: all 0.4s var(--ease);
-            position: relative;
-        }
-
-        /* Timeline dot */
-        .feed::before {
-            content: '';
-            position: absolute;
-            left: -2.35rem;
-            top: 2.2rem;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--accent);
-            border: 2px solid var(--white);
-            box-shadow: 0 0 0 3px var(--accent-mid);
-        }
-
-        .feed:hover {
-            box-shadow: var(--shadow-md);
-            border-color: var(--silver);
-        }
-
-        .feed h3 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--ink);
-            margin-bottom: 0.75rem;
-        }
-        .feed h3 i { color: var(--accent); margin-right: 0.4rem; font-size: 0.9rem; }
-
-        .feed > p {
-            font-size: 0.88rem;
-            color: var(--graphite);
-            line-height: 1.85;
-        }
-        .feed > p b { color: var(--charcoal); font-weight: 600; }
-
-        p.extra-detail { margin: 0; }
-
-        p.date {
-            display: inline-block;
-            margin-top: 0.75rem;
-            padding: 4px 14px;
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-weight: 600;
-            font-size: 0.78rem;
-            border-radius: 50px;
-            letter-spacing: 0.02em;
-        }
-
-        /* ──────────────────────────────────────
-           LINKEDIN — Light section with accent border
-        ────────────────────────────────────── */
-        .sec3 {
-            padding: 0rem 2rem 1rem 2rem;
-            background: var(--white);
-            text-align: center;
-            position: relative;
-        }
-
-        .skew { display: none; }
-
-        .networks-title h2 {
-            color: var(--ink);
-            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 2rem;
-        }
-        .networks-title h2 span { color: var(--accent); }
-
-        .social-icons ul {
-            list-style: none;
-            padding: 0; margin: 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        .social-icons ul li a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 56px; height: 56px;
-            border-radius: var(--radius-sm);
-            background: var(--accent-soft);
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            font-size: 1.6rem;
-            transition: all 0.3s var(--ease);
-            text-decoration: none;
-        }
-        .social-icons ul li a:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: var(--white);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(5, 150, 105, 0.2);
-        }
-
-        .div-decoration1 { display: none; }
-
-        /* ──────────────────────────────────────
-           FOOTER — Ultra minimal
-        ────────────────────────────────────── */
-        footer {
-            background: var(--white);
-            border-top: 1px solid var(--silk);
-            padding: 1.75rem 0;
-            text-align: center;
-        }
-        .skew2 { display: none; }
-
-        footer h3 {
-            margin: 0;
-            font-size: 0.8rem;
-            color: var(--slate);
-            font-weight: 500;
-            letter-spacing: 0.02em;
-        }
-
-        /* ──────────────────────────────────────
-           RESPONSIVE
-        ────────────────────────────────────── */
-        @media (max-width: 768px) {
-            .sec1 { padding: 6rem 1.25rem 2rem; }
-
-            .title { flex-direction: column; text-align: center; }
-
-            .case { width: 48px; height: 48px; font-size: 1.1rem; border-radius: 10px; }
-
-            .skills-title, .info-title { padding: 1.5rem; border-radius: var(--radius-md); }
-
-            .sec-1-5 { padding: 1rem 1.25rem; }
-
-            .sec2 { padding: 2rem 1.25rem; }
-            .sec2 .col-sm-12.col-md-12 { padding-left: 1.75rem; }
-            .sec2 .col-sm-12.col-md-12::before { left: 2px; }
-            .feed { padding: 1.5rem; }
-            .feed::before { left: -2.05rem; }
-
-            .sec3 { padding: 1rem 1.25rem 1rem 1.25rem; }
-
-            .icon img { width: 50px; height: 50px; }
-        }
-
-        @media (max-width: 576px) {
-            .dark-wrapper { padding: 0.6rem 1rem; }
-
-            .skills-lyst ul li { font-size: 0.78rem; padding: 5px 10px; }
-
-            .h2-back h2::before { width: 24px; }
-
-            .feed > p { font-size: 0.85rem; }
-
-            .my-modal { border-radius: var(--radius-md); }
-            .sk-con { padding: 1rem 1.25rem; }
-            .my-modal-header { padding: 1.25rem 1.25rem 0.75rem; }
-        }
-
-        /* ──────────────────────────────────────
-           SCROLL REVEAL
-        ────────────────────────────────────── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
-        }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        /* Staggered reveal children */
-        .reveal-stagger > * {
-            opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-        }
-        .reveal-stagger.visible > *:nth-child(1) { transition-delay: 0s; }
-        .reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.1s; }
-        .reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.2s; }
-        .reveal-stagger.visible > * { opacity: 1; transform: translateY(0); }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anderson R. | Marketing Operations, CRM y automatización con IA</title>
+<meta name="description" content="Anderson R.: Marketing Operations y MarTech. CRM (Salesforce, HubSpot, Marketo), integraciones con n8n, Make y Zapier, e IA aplicada a marketing y ventas.">
+<!--
+  ===== VISTA PREVIA AL COMPARTIR Y FAVICON =====
+  Si tu URL de GitHub Pages no es https://ander01.github.io/
+  reemplaza "https://ander01.github.io/" en las 4 líneas que lo usan (canonical, og:url, og:image, twitter:image).
+  Las imágenes (og-image.png, favicon.ico, favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png)
+  y site.webmanifest van en la misma carpeta que este index.html.
+-->
+<link rel="canonical" href="https://ander01.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anderson R.">
+<meta property="og:url" content="https://ander01.github.io/">
+<meta property="og:title" content="Anderson R. | Marketing Operations, CRM y automatización con IA">
+<meta property="og:description" content="Conecto marketing, ventas y operación con CRM, automatización e IA. −96% en gasto de licencias tecnológicas, −50% en tiempo de seguimiento comercial.">
+<meta property="og:image" content="https://ander01.github.io/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anderson R., Marketing Operations, CRM y automatización con IA">
+<meta property="og:locale" content="es_LA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anderson R. | Marketing Operations, CRM y automatización con IA">
+<meta name="twitter:description" content="Conecto marketing, ventas y operación con CRM, automatización e IA.">
+<meta name="twitter:image" content="https://ander01.github.io/og-image.png">
+<meta name="theme-color" content="#EEF0EA">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* =========================================================
+   Design tokens
+   ========================================================= */
+:root {
+  --paper:   #EEF0EA;
+  --surface: #F7F8F4;
+  --ink:     #17201C;
+  --ink-2:   #45514B;
+  --ink-3:   #5E6A64;
+  --line:    #CDD3CA;
+  --track:   #DCE1D8;
+  --accent:  #1F6F5C;
+  --accent-ink: #F3F6F1;
+  --accent-soft: #D6E6DE;
+  --signal:  #C99700;
+
+  --font: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0:  1.0625rem;
+  --step-1:  1.25rem;
+  --step-2:  clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --step-3:  clamp(1.875rem, 1.3rem + 2.4vw, 2.875rem);
+  --step-name: clamp(3rem, 1rem + 6.4vw, 6.25rem);
+  --step-num:  clamp(3.5rem, 2rem + 6vw, 6rem);
+
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --max: 1240px;
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+[data-theme="dark"] {
+  --paper:   #121815;
+  --surface: #19211D;
+  --ink:     #E6EAE3;
+  --ink-2:   #B4BDB6;
+  --ink-3:   #94A099;
+  --line:    #2D3832;
+  --track:   #26302B;
+  --accent:  #5FC7A8;
+  --accent-ink: #0E1512;
+  --accent-soft: #1E3A31;
+  --signal:  #F0C93A;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color .3s ease, color .3s ease;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+ul { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.skip {
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  background: var(--ink); color: var(--paper); padding: .6rem 1rem; border-radius: var(--radius-s);
+}
+.skip:focus { left: 1rem; top: 1rem; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+section[id] { scroll-margin-top: 84px; }
+
+/* =========================================================
+   Header
+   ========================================================= */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid transparent;
+  transition: border-color .25s ease, background-color .3s ease;
+}
+.site-header.is-scrolled { border-bottom-color: var(--line); }
+.bar {
+  display: flex; align-items: center; gap: 1rem;
+  min-height: 68px;
+}
+.brand {
+  display: flex; align-items: center; gap: .65rem;
+  text-decoration: none; font-weight: 700; font-stretch: 112%;
+  letter-spacing: -.01em; margin-right: auto; white-space: nowrap;
+}
+.brand-mark {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 9px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: .8rem; font-weight: 800; font-stretch: 120%;
+}
+.nav { display: flex; gap: 1.6rem; }
+.nav a {
+  text-decoration: none; font-size: var(--step--1); color: var(--ink-2);
+  padding-block: .4rem; background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat;
+  transition: background-size .3s var(--ease), color .2s ease;
+}
+.nav a:hover { color: var(--ink); background-size: 100% 2px; }
+
+.controls { display: flex; align-items: center; gap: .5rem; }
+.lang {
+  display: inline-flex; padding: 3px; gap: 2px;
+  border: 1px solid var(--line); border-radius: 999px;
+}
+.lang button {
+  border: 0; background: none; cursor: pointer;
+  font-size: .8rem; font-weight: 600; padding: .3rem .6rem; border-radius: 999px; color: var(--ink-3);
+  transition: background-color .2s ease, color .2s ease;
+}
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.theme-btn {
+  width: 38px; height: 38px; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; background: none;
+  transition: border-color .2s ease;
+}
+.theme-btn:hover { border-color: var(--ink-3); }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn .moon { display: none; }
+[data-theme="dark"] .theme-btn .sun { display: none; }
+[data-theme="dark"] .theme-btn .moon { display: block; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  text-decoration: none; font-weight: 600; line-height: 1;
+  border-radius: 999px; padding: .95rem 1.4rem;
+  transition: transform .2s var(--ease), background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--ink); color: var(--paper); }
+.btn-ghost { border: 1px solid var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-sm { padding: .7rem 1rem; font-size: var(--step--1); }
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero { padding-block: clamp(2.5rem, 1rem + 6vw, 6rem) clamp(3rem, 2rem + 4vw, 5.5rem); }
+.hero-grid {
+  display: grid; gap: clamp(2.5rem, 1rem + 4vw, 4.5rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+}
+.hero-role {
+  font-size: var(--step-1); font-weight: 600; color: var(--accent);
+  margin-bottom: 1rem;
+}
+.hero-name {
+  font-size: var(--step-name); line-height: .88; font-weight: 800;
+  font-stretch: 125%; letter-spacing: -.035em;
+}
+.hero-name .line { display: block; overflow: hidden; padding-bottom: .04em; }
+.hero-name .line > span { display: inline-block; }
+.hero-lead {
+  margin-top: 1.75rem; max-width: 34ch;
+  font-size: var(--step-2); line-height: 1.32; font-weight: 400; color: var(--ink-2);
+  letter-spacing: -.005em;
+}
+.hero-lead strong { color: var(--ink); font-weight: 600; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+
+.facts {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+.facts > div { padding: 1.25rem 1.25rem 0 0; }
+.facts > div + div { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+.facts dt {
+  font-size: var(--step-2); font-weight: 700; font-stretch: 80%;
+  letter-spacing: -.01em; font-variant-numeric: tabular-nums;
+}
+.facts dd { color: var(--ink-3); font-size: var(--step--1); line-height: 1.4; margin-top: .2rem; max-width: 22ch; }
+
+/* Pipeline schematic */
+.pipe {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m);
+  transition: background-color .3s ease, border-color .3s ease;
+}
+.pipe-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 1rem 1.25rem; border-bottom: 1px solid var(--line);
+}
+.pipe-title { font-size: var(--step--1); font-weight: 600; }
+.pipe-live { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; color: var(--ink-3); }
+.pipe-live::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--signal);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.pipe-svg { padding: 1.25rem .75rem 1rem; }
+.pipe-svg svg { width: 100%; height: auto; overflow: visible; }
+.pipe-svg text { font-family: var(--font); fill: var(--ink); }
+.pipe-svg .t-s { font-size: 12.5px; font-weight: 500; }
+.pipe-svg .t-xs { font-size: 11px; fill: var(--ink-3); }
+.pipe-svg .t-b { font-size: 14px; font-weight: 700; }
+.pipe-svg .t-xl { font-size: 20px; font-weight: 800; font-stretch: 120%; }
+.node { fill: var(--paper); stroke: var(--line); stroke-width: 1; transition: fill .3s ease, stroke .3s ease; }
+.node-hub { fill: var(--accent-soft); stroke: var(--accent); }
+.node-crm { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
+.tick { fill: var(--accent); }
+.wire { fill: none; stroke: var(--ink-3); stroke-width: 1.25; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .9s var(--ease) forwards; }
+.wire:nth-of-type(2) { animation-delay: .1s; }
+.flow { fill: none; stroke: var(--accent); stroke-width: 1.75; stroke-dasharray: 3 9; opacity: 0; animation: fadein .6s ease 1.5s forwards, flow 1.2s linear 1.5s infinite; }
+.packet { fill: var(--signal); }
+.pipe-foot {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.pipe-foot > div { padding: .9rem 1.25rem 1rem; }
+.pipe-foot > div + div { border-left: 1px solid var(--line); }
+.pipe-foot b { display: block; font-size: var(--step-1); font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; }
+.pipe-foot span { display: block; font-size: .8rem; color: var(--ink-3); line-height: 1.35; margin-top: .15rem; }
+
+/* Hero page-load sequence (único momento orquestado) */
+.hero-role, .hero-lead, .hero-cta, .facts, .pipe { animation: rise .8s var(--ease) both; }
+.hero-name .line > span { animation: lift 1s var(--ease) both; }
+.hero-name .line:nth-child(1) > span { animation-delay: .08s; }
+.hero-name .line:nth-child(2) > span { animation-delay: .18s; }
+.hero-lead { animation-delay: .35s; }
+.hero-cta  { animation-delay: .45s; }
+.pipe      { animation-delay: .3s; }
+.facts     { animation-delay: .6s; }
+
+@keyframes lift  { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes rise  { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes draw  { to { stroke-dashoffset: 0; } }
+@keyframes flow  { to { stroke-dashoffset: -24; } }
+@keyframes fadein { to { opacity: 1; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* =========================================================
+   Sections
+   ========================================================= */
+.section { padding-block: clamp(4rem, 2.5rem + 6vw, 7.5rem); border-top: 1px solid var(--line); }
+.section-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+}
+.section-head h2 {
+  font-size: var(--step-3); line-height: 1.05; font-weight: 700;
+  font-stretch: 112%; letter-spacing: -.025em; max-width: 16ch;
+}
+.section-head p { color: var(--ink-2); max-width: 52ch; }
+
+/* Results ledger */
+.ledger { border-top: 1px solid var(--ink); }
+.row {
+  display: grid; gap: 1rem 2.5rem;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) minmax(200px, 300px);
+  align-items: center; padding-block: 1.75rem; border-bottom: 1px solid var(--line);
+}
+.num {
+  font-size: var(--step-num); font-weight: 750; font-stretch: 62%;
+  line-height: .85; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.row h3 { font-size: var(--step-1); font-weight: 600; line-height: 1.3; letter-spacing: -.005em; }
+.row p { color: var(--ink-2); margin-top: .35rem; max-width: 56ch; }
+.row .where { display: inline-block; margin-top: .6rem; font-size: .8rem; color: var(--ink-3); }
+
+.bars { display: grid; gap: .55rem; }
+.bars-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: .75rem; }
+.bars-row span:first-child { font-size: .8rem; color: var(--ink-3); }
+.track { height: 10px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.fill { display: block; height: 100%; width: var(--w); border-radius: 3px; background: var(--ink-3); }
+.fill.after { background: var(--accent); }
+.js .fill { width: 0; transition: width 1.1s var(--ease); }
+.js .row.is-in .fill { width: var(--w); }
+.js .row.is-in .fill.after { transition-delay: .35s; }
+
+.volume {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem;
+  margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+}
+.volume b { display: block; font-size: var(--step-3); font-weight: 750; font-stretch: 70%; line-height: 1; font-variant-numeric: tabular-nums; }
+.volume span { display: block; color: var(--ink-2); font-size: var(--step--1); margin-top: .5rem; max-width: 24ch; }
+
+/* What I do */
+.do-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; }
+.do-item { border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+.do-item h3 { font-size: var(--step-1); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.do-item p { color: var(--ink-2); margin-top: .75rem; }
+.tools { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.1rem; }
+.tools li {
+  font-size: .8rem; padding: .3rem .55rem; border-radius: var(--radius-s);
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink-2);
+}
+
+/* Method (secuencia real) */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: step; }
+.step { position: relative; padding: 0 1.75rem 0 0; counter-increment: step; }
+.step::before {
+  content: counter(step);
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid var(--accent); color: var(--accent); font-weight: 700; font-stretch: 80%;
+  background: var(--paper); position: relative; z-index: 1; margin-bottom: 1.25rem;
+}
+.step::after {
+  content: ""; position: absolute; top: 22px; left: 44px; right: 0; height: 1.5px; background: var(--line);
+}
+.step:last-child::after { display: none; }
+.step h3 { font-size: var(--step-1); font-weight: 700; letter-spacing: -.01em; }
+.step p { color: var(--ink-2); margin-top: .5rem; max-width: 30ch; }
+
+/* Freelance */
+.free-panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius-m) * 1.25);
+  transition: background-color .3s ease, border-color .3s ease;
+}
+.free-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.free-item { padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.free-item + .free-item { border-left: 1px solid var(--line); }
+.free-item svg { width: 32px; height: 32px; color: var(--accent); margin-bottom: 1.25rem; }
+.free-item h3 { font-size: var(--step-1); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.free-item p { color: var(--ink-2); margin-top: .6rem; max-width: 34ch; }
+.free-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+  padding: 1.25rem clamp(1.5rem, 1rem + 2vw, 2.5rem); border-top: 1px solid var(--line);
+}
+.free-foot p { font-weight: 600; font-size: var(--step-1); line-height: 1.35; max-width: 40ch; }
+
+/* Stack */
+.stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3rem; }
+.stack h3 { font-size: var(--step-0); font-weight: 700; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.stack .tools { margin-top: 1rem; }
+
+/* Education */
+.edu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem 4rem; }
+.edu h3 { font-size: var(--step-0); font-weight: 700; color: var(--ink-3); margin-bottom: 1rem; font-weight: 600; }
+.edu li { padding-block: 1rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1.5rem; }
+.edu li:last-child { border-bottom: 1px solid var(--line); }
+.edu .t { font-weight: 600; line-height: 1.35; }
+.edu .s { color: var(--ink-3); font-size: var(--step--1); grid-column: 1; }
+.edu .y { color: var(--ink-3); font-size: var(--step--1); font-variant-numeric: tabular-nums; grid-row: 1; grid-column: 2; }
+.edu-highlight .t { font-size: var(--step-1); }
+
+/* Closing CTA */
+.closing { padding-block: clamp(3rem, 2rem + 4vw, 5rem); }
+.closing-box {
+  background: var(--accent); color: var(--accent-ink);
+  border-radius: calc(var(--radius-m) * 1.5);
+  padding: clamp(2rem, 1rem + 5vw, 5rem);
+  display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 2rem 3rem; align-items: end;
+}
+.closing-box h2 {
+  font-size: clamp(2rem, 1rem + 4vw, 4rem); line-height: 1; font-weight: 800;
+  font-stretch: 118%; letter-spacing: -.035em; max-width: 18ch;
+}
+.closing-box p { margin-top: 1.25rem; max-width: 46ch; opacity: .88; font-size: var(--step-1); line-height: 1.45; }
+.btn-invert { background: var(--accent-ink); color: var(--accent); padding: 1.1rem 1.6rem; font-size: var(--step-0); }
+.btn-invert:hover { background: var(--paper); color: var(--ink); }
+
+.site-footer { padding-block: 2rem 2.5rem; border-top: 1px solid var(--line); }
+.foot { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: center; align-items: center; font-size: var(--step--1); color: var(--ink-3); }
+.foot a { color: var(--ink-2); text-underline-offset: 3px; }
+.foot a:hover { color: var(--accent); }
+
+/* Scroll progress (CSS scroll-driven, donde exista soporte) */
+.progress { position: fixed; inset: 0 0 auto 0; height: 2px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: grow linear both; animation-timeline: scroll(root); }
+  @keyframes grow { to { transform: scaleX(1); } }
+}
+@supports not (animation-timeline: scroll()) { .progress { display: none; } }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 1080px) {
+  .nav { display: none; }
+  .do-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row { grid-template-columns: minmax(130px, 180px) minmax(0, 1fr); }
+  .row .bars { grid-column: 2; }
+}
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .pipe { max-width: 600px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 1.25rem; }
+  .section-head { grid-template-columns: minmax(0, 1fr); }
+  .volume { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 0; }
+  .step:nth-child(2)::after { display: none; }
+  .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .edu { grid-template-columns: minmax(0, 1fr); }
+  .free-grid { grid-template-columns: minmax(0, 1fr); }
+  .free-item + .free-item { border-left: 0; border-top: 1px solid var(--line); }
+  .closing-box { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 620px) {
+  .brand-name { display: none; }
+  .hide-sm { display: none; }
+  .bar { gap: .5rem; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: .75rem; padding-block: 1.5rem; }
+  .row .bars { grid-column: 1; margin-top: .5rem; }
+  .do-grid, .stack { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .step { padding: 0 0 2rem 4rem; }
+  .step::before { position: absolute; left: 0; top: 0; margin: 0; }
+  .step::after { display: block; top: 44px; bottom: 0; left: 21px; right: auto; width: 1.5px; height: auto; }
+  .step:nth-child(2)::after { display: block; }
+  .step:last-child { padding-bottom: 0; }
+  .step:last-child::after { display: none; }
+  .pipe-foot > div { padding: .8rem .75rem .9rem; }
+  .hero-cta .btn, .free-foot .btn { flex: 1 1 100%; justify-content: center; }
+  .pipe-svg { padding-inline: .25rem; }
+  .pipe-svg .t-s { font-size: 15px; }
+  .pipe-svg .t-xs { font-size: 13px; }
+  .pipe-svg .t-b { font-size: 16px; }
+  .pipe-head { padding: .9rem 1rem; }
+}
+@media (max-width: 380px) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts > div, .facts > div + div { padding-left: 0; border-left: 0; }
+  .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); margin-top: 1.25rem; }
+  .volume { grid-template-columns: minmax(0, 1fr); }
+  .btn-sm { padding: .65rem .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .wire { stroke-dashoffset: 0; }
+  .flow { opacity: 1; }
+  .packet { display: none; }
+  .js .fill { width: var(--w); }
+  .progress { display: none; }
+}
+@media print {
+  .site-header, .progress, .closing, .pipe { display: none; }
+  .section { padding-block: 1.5rem; }
+}
+</style>
 </head>
-<body id="bodyPage">
-    <!-- Start Body Code-->
-    <main>
-       
-        <!-- Header -->
-        <header>
-            <!-- Btn Dark mode -->
-            <div class="container-fluid dark-cont">
-                <div class="row">
-                    <div class="col-12 dark-wrapper">
-                        <button id="dark">
-                            <span><i class="fa fa-sun-o" aria-hidden="true"></i></span>
-                            <span><i class="fa fa-moon-o" aria-hidden="true"></i></span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </header>
-        
-        <!-- Content -->
-        <section class="sec1">
-            <div class="title">
-                <div class="case">
-                     <i class="fa fa-briefcase" aria-hidden="true"></i>
-                </div>
-                <div class="dyd">
-                    <h1>Bienvenido a mi resume online!</h1>
-                </div>
-            </div>
-            <div id="arrow" class="arrow-down">
-                <div id="arrowCon" class="arrow-container" >
-                    <i class="fa fa-arrow-circle-down" aria-hidden="true"></i>
-                </div>
-            </div>
-            <section class="skills-and-info-sec">
-                <div class="container skifc">
-                    <div class="row">
-                        <div class="col-sm-12 col-md-5 skills-title">
-                            <h2><span>H</span>abilidades</h2>
-                            <div class="skills-lyst">
-                                <ul>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Customer Relationship Management (CRM)</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Marketing Automation</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Business Process Automation</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Marketing Operations</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> MarTech</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Customer Journey Mapping</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Lead Management</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Customer Data Platform (CDP)</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Marketing Analytics (Intelligence)</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Digital Transformation</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Process Optimization</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Salesforce</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> HubSpot</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> API Integration</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Workflow Automation</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Artificial Intelligence (AI)</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> Generative AI</li>
-    <li><i class="fa fa-cog" aria-hidden="true"></i> AI Agents</li>
-</ul>
-                            </div>
-                            <!-- Plus icon -->
-                            <div id="plus" class="plus">
-                                <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 col-md-7 info-title">
-                            <h2><span>I</span>nformación Personal</h2>
-                            <div class="info-lyst">
-                                <ul>
-                                    <li> <i class="fa fa-angle-right" aria-hidden="true"></i> Nombre:
-                                        <p> Anderson R.</p>
-                                    </li>
-                        
-                                    <li> <i class="fa fa-angle-right" aria-hidden="true"></i> LinkedIn:
-                                        <p> <a href="https://www.linkedin.com/in/ander01/" target="_blank"><u>Mi perfil aquí</u></a></p>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </section>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"></div>
 
-        <!-- Modal -->
-        <section id="myModal" class="my-modal-wrapper">
-            <section class="my-modal">
-                <div class="container-fluid my-modal-header">
-                    <div class="row">
-                        <div class="col-10 my-modal-h-title">
-                            <h2>Habilidades</h2>
-                        </div>
-                        <div id="closeModal" class="col-2 my-modal-h-close">
-                            <button><i class="fa fa-times" aria-hidden="true"></i></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="container-fluid sk-con">
-                    <div class="row">
-    <div class="col-sm-6 col-md-6 sk-lyst">
-        <ul>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Customer Relationship Management (CRM)</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Marketing Automation</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Business Process Automation</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Marketing Operations</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> MarTech</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Customer Journey Mapping</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Lead Management</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Customer Data Platform (CDP)</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Marketing Analytics (Intelligence)</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Audience Segmentation</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Process Optimization</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Digital Transformation</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Salesforce</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> HubSpot</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Salesforce Marketing Cloud</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Adobe Marketo Engage</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Mailchimp</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Google Looker Studio (Data Studio)</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> n8n</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Make</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Zapier</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> API Integration</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Model Context Protocol (MCP)</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> REST APIs</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> LLM</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> ROI</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> ROAS</li>
-        </ul>
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Anderson R.">
+      <span class="brand-mark" aria-hidden="true">AR</span>
+      <span class="brand-name">Anderson R.</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#resultados" data-i18n="nav.results">Resultados</a>
+      <a href="#que-hago" data-i18n="nav.what">Qué hago</a>
+      <a href="#freelance">Freelance</a>
+      <a href="#stack" data-i18n="nav.stack">Stack</a>
+      <a href="#formacion" data-i18n="nav.edu">Formación</a>
+    </nav>
+    <div class="controls">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar a modo oscuro">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" data-li href="https://www.linkedin.com/in/ander01/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.75-2.75-1.75 0-2.02 1.3-2.02 2.66v5.14h-4v-11Z"/></svg>
+        <span><span class="hide-sm" data-i18n="cta.writeShort">Escríbeme en</span> LinkedIn</span>
+      </a>
     </div>
-    <div class="col-sm-6 col-md-6 sk-lyst">
-        <ul>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Webhooks</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Workflow Automation</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Artificial Intelligence (AI)</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Generative AI</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> AI Agents</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> AI Automation</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Prompt Engineering</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> ChatGPT</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Claude</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Google Gemini</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Cross-functional Collaboration</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Stakeholder Management</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Vendor Management</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Team Leadership</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Business Requirements Analysis</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Process Documentation</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Technology Adoption</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Project Management</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Agile</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Scrum</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Kanban</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Scrumban</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> eXtreme Programming</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> MoSCoW</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Jira</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Asana</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> Trello</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> WordPress</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> HTML</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> CSS</li>
-            <li><i class="fa fa-cog" aria-hidden="true"></i> GitHub</li>
-        </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-role" data-i18n="hero.role">Marketing Operations, CRM y automatización con IA</p>
+          <h1 class="hero-name" id="hero-title">
+            <span class="line"><span>Anderson</span></span>
+            <span class="line"><span>R.</span></span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero.lead">Conecto marketing, ventas y operación en <strong>un solo sistema</strong>: CRM, integraciones e IA para captar y convertir más leads con menos trabajo manual y menos gasto en tecnología.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" data-li href="https://www.linkedin.com/in/ander01/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.75-2.75-1.75 0-2.02 1.3-2.02 2.66v5.14h-4v-11Z"/></svg>
+              <span data-i18n="cta.find">Encuéntrame en LinkedIn</span>
+            </a>
+            <a class="btn btn-ghost" href="#resultados" data-i18n="cta.results">Ver resultados</a>
+          </div>
+        </div>
+
+        <figure class="pipe" aria-labelledby="pipe-cap">
+          <figcaption class="pipe-head">
+            <span class="pipe-title" id="pipe-cap" data-i18n="pipe.title">Cómo conecto un stack de marketing</span>
+            <span class="pipe-live" data-i18n="pipe.live">Sincronizando</span>
+          </figcaption>
+          <div class="pipe-svg">
+            <svg viewBox="0 14 440 248" role="img" aria-labelledby="pipe-desc">
+              <desc id="pipe-desc" data-i18n="pipe.desc">Diagrama: sitio web, campañas, email y webinars fluyen a través de n8n, Make y APIs hacia el CRM, donde se califican, nutren y pasan a ventas.</desc>
+              <!-- Wires (dibujo inicial) -->
+              <g>
+                <path class="wire" pathLength="1" d="M102 47 C128 47 124 145 150 145"/>
+                <path class="wire" pathLength="1" d="M102 107 C128 107 124 145 150 145"/>
+                <path class="wire" pathLength="1" d="M102 167 C128 167 124 145 150 145"/>
+                <path class="wire" pathLength="1" d="M102 227 C128 227 124 145 150 145"/>
+                <path class="wire" pathLength="1" d="M268 145 L316 145"/>
+              </g>
+              <!-- Flujo continuo -->
+              <g>
+                <path id="p1" class="flow" d="M102 47 C128 47 124 145 150 145"/>
+                <path id="p2" class="flow" d="M102 107 C128 107 124 145 150 145"/>
+                <path id="p3" class="flow" d="M102 167 C128 167 124 145 150 145"/>
+                <path id="p4" class="flow" d="M102 227 C128 227 124 145 150 145"/>
+                <path id="p5" class="flow" d="M268 145 L316 145"/>
+              </g>
+              <!-- Fuentes -->
+              <rect class="node" x="6" y="29" width="96" height="36" rx="7"/>
+              <text class="t-s" x="54" y="51.5" text-anchor="middle" data-i18n="pipe.web">Sitio web</text>
+              <rect class="node" x="6" y="89" width="96" height="36" rx="7"/>
+              <text class="t-s" x="54" y="111.5" text-anchor="middle" data-i18n="pipe.ads">Campañas</text>
+              <rect class="node" x="6" y="149" width="96" height="36" rx="7"/>
+              <text class="t-s" x="54" y="171.5" text-anchor="middle">Email</text>
+              <rect class="node" x="6" y="209" width="96" height="36" rx="7"/>
+              <text class="t-s" x="54" y="231.5" text-anchor="middle">Webinars</text>
+              <!-- Orquestación -->
+              <rect class="node node-hub" x="150" y="99" width="118" height="92" rx="10"/>
+              <text class="t-xs" x="209" y="125" text-anchor="middle" data-i18n="pipe.auto">Automatización</text>
+              <text class="t-b" x="209" y="148" text-anchor="middle">n8n / Make</text>
+              <text class="t-xs" x="209" y="168" text-anchor="middle">APIs, webhooks</text>
+              <!-- CRM -->
+              <rect class="node node-crm" x="316" y="69" width="118" height="152" rx="10"/>
+              <text class="t-xl" x="330" y="99">CRM</text>
+              <text class="t-xs" x="330" y="116">HubSpot</text>
+              <text class="t-xs" x="330" y="133">Salesforce</text>
+              <rect class="tick" x="330" y="152" width="8" height="8" rx="2"/>
+              <text class="t-s" x="345" y="160" data-i18n="pipe.score">Scoring</text>
+              <rect class="tick" x="330" y="174" width="8" height="8" rx="2"/>
+              <text class="t-s" x="345" y="182" data-i18n="pipe.nurt">Nurturing</text>
+              <rect class="tick" x="330" y="196" width="8" height="8" rx="2"/>
+              <text class="t-s" x="345" y="204" data-i18n="pipe.sales">A ventas</text>
+              <!-- Paquetes de datos -->
+              <circle class="packet" r="3.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.8s"/><animateMotion dur="2.6s" begin="1.8s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+              <circle class="packet" r="3.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.4s"/><animateMotion dur="2.6s" begin="2.4s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+              <circle class="packet" r="3.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.1s"/><animateMotion dur="2.6s" begin="2.1s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+              <circle class="packet" r="3.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.9s"/><animateMotion dur="2.6s" begin="2.9s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+              <circle class="packet" r="3.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.2s"/><animateMotion dur="1.3s" begin="2.2s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+            </svg>
+          </div>
+          <div class="pipe-foot">
+            <div><b>3 → 1</b><span data-i18n="pipe.f1">fuentes de datos en una sola vista</span></div>
+            <div><b data-i18n="pipe.f2n">2.000+</b><span data-i18n="pipe.f2">leads al mes unificados</span></div>
+            <div><b>−50%</b><span data-i18n="pipe.f3">tiempo al primer seguimiento</span></div>
+          </div>
+        </figure>
+      </div>
+
+      <dl class="facts">
+        <div><dt data-i18n="f1.n">+5 años</dt><dd data-i18n="f1.t">en Marketing Operations y MarTech</dd></div>
+        <div><dt>−96%</dt><dd data-i18n="f2.t">de gasto en licencias y proveedores tecnológicos</dd></div>
+        <div><dt data-i18n="f3.n">40 h/mes</dt><dd data-i18n="f3.t">de trabajo manual eliminadas con automatización</dd></div>
+        <div><dt data-i18n="f4.n">Maestría</dt><dd data-i18n="f4.t">en Agentes de IA e Hiperautomatización de Procesos</dd></div>
+      </dl>
     </div>
-</div>
-                </div>
-                <div class="my-modal-footer">
-                </div>
-            </section>
-        </section>
+  </section>
 
-        <!-- Who i am -->
-        <section class="sec-1-5 reveal">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12 who">
-                        <div class="h2-back">
-                            <h2>¿Quién soy?</h2>
-                        </div>
-                    </div>
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-sm-12 col-md-12 text-1">
-                                <p>
-                                    📌 Los equipos de una empresa que más crecen no trabajan más: trabajan sobre sistemas conectados. Ahí es donde entro yo. Llevo más de 5 años construyendo lo que hay detrás de las campañas y del pipeline (CRM, marketing automation, integraciones y datos) en educación y en el sector financiero.
-                                    <br><br>
-                                    Empecé desarrollando sitios web, crecí hasta coordinar el CRM y la automatización de una escuela de negocios con un equipo de alto rendimiento, para luego impulsar el ecosistema MarTech (marketing + tecnología) de una FinTech. Los resultados hablan mejor que las herramientas: ahorro en costos de las empresas, aumento en leads calificados, más de 30 horas mensuales de trabajo manual ahorradas, siempre con el enfoque de conversión de prospecto a cliente al rediseñar el customer journey.
-                                    <br><br>
-                                    Mi método es simple: parto del proceso, no de la herramienta. Encuentro dónde se pierde tiempo o información, diseño la solución (HubSpot, Salesforce, n8n, Make, APIs) y acompaño a marketing, ventas y TI hasta que funcione y se use, pasando de un stack desconectado a un ecosistema que funcione.
-                                    <br><br>
-                                    Hoy sumo inteligencia artificial, con mi Maestría en Agentes de IA e Hiperautomatización llevo agentes y IA generativa a la operación real, para que los equipos dediquen su tiempo a decidir y no a repetir.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>  
+  <!-- ================= RESULTADOS ================= -->
+  <section class="section" id="resultados" aria-labelledby="res-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="res-title" data-i18n="res.title">Resultados que se pueden medir</h2>
+        <p data-i18n="res.intro">Cada proyecto empieza con una pregunta de negocio y termina con un número. Estos son algunos, en educación superior y en servicios financieros.</p>
+      </div>
 
-        <!-- Icons -->
-        <section class="icons reveal">
-            <div class="container">
-                <div class="row">
-                    <div class="col-sm-12 col-md-4 icon">
-                        <img src="media/img/code.png" alt="HTML Icon">
-                    </div>
-                    <div class="col-sm-12 col-md-4 icon">
-                        <img src="media/img/laptop.png" alt="Laptop Icon">
-                    </div>
-                    <div class="col-sm-12 col-md-4 icon">
-                        <img src="media/img/brush.png" alt="Brush Icon">
-                    </div>
-                </div>
-            </div>
-        </section> 
+      <div class="ledger">
+        <div class="row">
+          <div class="num">−96%</div>
+          <div>
+            <h3 data-i18n="m1.h">Gasto anual en licencias y proveedores tecnológicos</h3>
+            <p data-i18n="m1.p">Integré 5 herramientas de marketing con HubSpot CRM mediante n8n, Zapier, APIs y webhooks, y eliminé licencias que se duplicaban.</p>
+            <span class="where" data-i18n="w.credix">Credix, fintech</span>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div class="bars-row"><span data-i18n="lbl.before">Antes</span><div class="track"><i class="fill" style="--w:100%"></i></div></div>
+            <div class="bars-row"><span data-i18n="lbl.after">Después</span><div class="track"><i class="fill after" style="--w:4%"></i></div></div>
+          </div>
+        </div>
 
-        <!-- Work Experience -->
-        <section class="sec2 reveal">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12 employ-title">
-                        <div class="right-arrow">
-                            <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>
-                        </div>
-                        <div class="employment-title">
-                            <h2> <span>E</span>xperiencia Laboral</h2>
-                        </div>
-                    </div>
-                    <div class="col-sm-12 col-md-12">
-                        <div class="feed" style="margin-bottom: 2.8rem !important;">
-                            <h3><i class="fa fa-angle-right" aria-hidden="true"></i> Credix World S.A:</h3>
-                            <p style="text-align: justify;">
-    <b style="text-decoration: underline;">MarTech Analyst</b><br><br>
-    • Unificar el ecosistema de HubSpot CRM e integrar 5 herramientas de marketing con n8n, Zapier y APIs, reduciendo en +90% los costos de licencias y proveedores tecnológicos, con una generación de +2000 leads al mes.<br><br>
-    • Automatizar procesos entre marketing, ventas y operación, liberando 40 horas mensuales de trabajo manual, e implementar automatizaciones con IA que reducen en +60% el tiempo de ejecución.<br><br>
-    • Conectar marketing, negocio y TI traduciendo necesidades comerciales en requerimientos y procesos, y construir el reporting en Looker Studio que guía la inversión comercial, ahorrando un 10% en agencias de publicidad.<br><br>
-    • Desarrollar +3 sitios web integrados al backend con n8n, con +3000 visitas al mes y 6 minutos de permanencia promedio.<br><br>
-</p>
-                            <p class="extra-detail"></p>
-                            <p class="date">Abr 2026 - <b>Actualidad</b></p>
-                        </div>
-                        <div class="feed">
-                            <h3><i class="fa fa-angle-right" aria-hidden="true"></i> INCAE Business School:</h3>
-                            <p style="text-align: justify;">
-    <b style="text-decoration: underline;">Coordinador de CRM y Automatización</b><br><br>
-    • Coordinar un equipo de 3 personas y la operación de Salesforce CRM, Marketing Cloud, Marketo y Mailchimp para más de 50 usuarios, alineando marketing, ventas y operación sobre un mismo flujo de datos.<br><br>
-    • Diseñar automatizaciones con Zapier, Make y n8n, y flujos de seguimiento en Salesforce que ahorran el tiempo en tareas manuales y aceleran el paso de prospecto a matrícula.<br><br>
-    • Ejecutar campañas omnicanal y más de 50 webinars que generan +500 de leads al mes, enfocado en la conversión de MQL a SQL.<br><br>
-</p>
-                            <p class="extra-detail"></p>
-                            <p class="date">Mar 2021 - Apr 2026</p>
-                        </div>
-                        <div class="feed">
-                            <h3><i class="fa fa-angle-right" aria-hidden="true"></i> Interaction Agency:</h3>
-                            <p style="text-align: justify;">
-    <b style="text-decoration: underline;">Desarrollador Web</b><br><br>
-    • Desarrollar sitios web con tecnologías frontend y WordPress para clientes de una agencia de publicidad y marketing digital.<br><br>
-    • Dar mantenimiento y soporte funcional a los sitios para asegurar su desempeño y una buena experiencia de uso, con control de versiones en GitHub.<br><br>
-    • Elaborar guías de uso y documentación para que clientes sin perfil técnico puedan administrar sus sitios de forma autónoma.<br>
-</p>
-                            <p class="extra-detail"></p>
-                            <p class="date">Dic 2019 - Feb 2020</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <div class="row">
+          <div class="num">−50%</div>
+          <div>
+            <h3 data-i18n="m2.h">Tiempo hasta el primer seguimiento comercial</h3>
+            <p data-i18n="m2.p">De 48 a 24 horas, con 5 flujos automatizados en Salesforce CRM desde el primer contacto hasta la matrícula.</p>
+            <span class="where" data-i18n="w.incae">INCAE Business School, educación superior</span>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div class="bars-row"><span data-i18n="lbl.before">Antes</span><div class="track"><i class="fill" style="--w:100%"></i></div></div>
+            <div class="bars-row"><span data-i18n="lbl.after">Después</span><div class="track"><i class="fill after" style="--w:50%"></i></div></div>
+          </div>
+        </div>
 
-        <!-- LinkedIn -->
-        <section class="sec3">
-            <div class="skew"></div>
-            <div class="container networks-title">
-                <div class="row">
-                    <div class="col-12">
-                        <h2><span>M</span>i perfil en LinkedIn:</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="social-icons">
-                <ul>
-                    <li><a href="https://www.linkedin.com/in/ander01/" target="_blank"><i class="fa fa-linkedin-square shadow-pop-bl" aria-hidden="true"></i></a></li>
-                </ul>
-            </div>
-            <div class="div-decoration1">
-                <span></span>
-            </div>
-        </section>
+        <div class="row">
+          <div class="num">−67%</div>
+          <div>
+            <h3 data-i18n="m3.h">Tiempo por tarea con IA generativa</h3>
+            <p data-i18n="m3.p">Segmentación, reportes y comunicaciones que tomaban 1 hora hoy se resuelven en 20 minutos.</p>
+            <span class="where" data-i18n="w.credix">Credix, fintech</span>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div class="bars-row"><span data-i18n="lbl.before">Antes</span><div class="track"><i class="fill" style="--w:100%"></i></div></div>
+            <div class="bars-row"><span data-i18n="lbl.after">Después</span><div class="track"><i class="fill after" style="--w:33%"></i></div></div>
+          </div>
+        </div>
 
-        <!-- Footer -->
-        <footer>
-            <div class="skew2"></div>
-            <h3>© Anderson.</h3>
-        </footer>
+        <div class="row">
+          <div class="num">+43%</div>
+          <div>
+            <h3 data-i18n="m4.h">Tasa de apertura en los segmentos optimizados</h3>
+            <p data-i18n="m4.p">Del 7% al 10%, rediseñando la segmentación con 5 workflows de lead nurturing y lead scoring en HubSpot.</p>
+            <span class="where" data-i18n="w.credix">Credix, fintech</span>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div class="bars-row"><span data-i18n="lbl.before">Antes</span><div class="track"><i class="fill" style="--w:70%"></i></div></div>
+            <div class="bars-row"><span data-i18n="lbl.after">Después</span><div class="track"><i class="fill after" style="--w:100%"></i></div></div>
+          </div>
+        </div>
 
-    </main>
-    <!-- End Body Code-->
-    
-    <!-- Start Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW"
-        crossorigin="anonymous"></script>
+        <div class="row">
+          <div class="num">~20%</div>
+          <div>
+            <h3 data-i18n="m5.h">Conversión de MQL a SQL</h3>
+            <p data-i18n="m5.p">En campañas omnicanal con Adobe Marketo y Salesforce Marketing Cloud para más de 15 programas académicos.</p>
+            <span class="where" data-i18n="w.incae">INCAE Business School, educación superior</span>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div class="bars-row"><span>MQL</span><div class="track"><i class="fill" style="--w:100%"></i></div></div>
+            <div class="bars-row"><span>SQL</span><div class="track"><i class="fill after" style="--w:20%"></i></div></div>
+          </div>
+        </div>
 
-    <!-- ===== EMBEDDED SCRIPTS ===== -->
-    <script>
-        /* ──────────────────────────────────────
-           DARK MODE TOGGLE
-        ────────────────────────────────────── */
-        (function() {
-            var darkBtn = document.getElementById('dark');
+        <div class="row">
+          <div class="num">−10%</div>
+          <div>
+            <h3 data-i18n="m6.h">Gasto en agencias de publicidad</h3>
+            <p data-i18n="m6.p">Con un dashboard de marketing intelligence en Looker Studio que la dirección comercial usa para decidir dónde invertir.</p>
+            <span class="where" data-i18n="w.credix">Credix, fintech</span>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div class="bars-row"><span data-i18n="lbl.before">Antes</span><div class="track"><i class="fill" style="--w:100%"></i></div></div>
+            <div class="bars-row"><span data-i18n="lbl.after">Después</span><div class="track"><i class="fill after" style="--w:90%"></i></div></div>
+          </div>
+        </div>
+      </div>
 
-            /* Respect system preference on first load
-            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            } */
+      <div class="volume">
+        <div><b data-i18n="v1.n">40 h</b><span data-i18n="v1.t">de trabajo manual eliminadas cada mes</span></div>
+        <div><b data-i18n="v2.n">2.000+</b><span data-i18n="v2.t">leads al mes unificados en HubSpot</span></div>
+        <div><b data-i18n="v3.n">800+</b><span data-i18n="v3.t">leads al mes desde campañas omnicanal</span></div>
+        <div><b data-i18n="v4.n">50+</b><span data-i18n="v4.t">usuarios de marketing, ventas y operación atendidos</span></div>
+      </div>
+    </div>
+  </section>
 
-            darkBtn.addEventListener('click', function() {
-                var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-                if (isDark) {
-                    document.documentElement.removeAttribute('data-theme');
-                } else {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                }
-            });
-        })();
+  <!-- ================= QUÉ HAGO ================= -->
+  <section class="section" id="que-hago" aria-labelledby="do-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="do-title" data-i18n="do.title">Qué hago</h2>
+        <p data-i18n="do.intro">Cuando las herramientas no se hablan, se pierden leads, tiempo y presupuesto. Mi trabajo es que el ecosistema funcione como un solo sistema y que cada decisión se tome con datos confiables.</p>
+      </div>
+      <div class="do-grid">
+        <div class="do-item">
+          <h3 data-i18n="do1.h">CRM y marketing automation</h3>
+          <p data-i18n="do1.p">Administro y evoluciono el CRM como fuente única de datos: lead management, scoring, nurturing y customer journey de punta a punta.</p>
+          <ul class="tools"><li>Salesforce CRM</li><li>HubSpot</li><li>Marketing Cloud</li><li>Marketo</li><li>Mailchimp</li></ul>
+        </div>
+        <div class="do-item">
+          <h3 data-i18n="do2.h">Integraciones e hiperautomatización</h3>
+          <p data-i18n="do2.p">Conecto plataformas para eliminar tareas manuales y que marketing, ventas y operación trabajen sobre el mismo flujo de datos.</p>
+          <ul class="tools"><li>n8n</li><li>Make</li><li>Zapier</li><li>REST APIs</li><li>Webhooks</li></ul>
+        </div>
+        <div class="do-item">
+          <h3 data-i18n="do3.h">IA aplicada a procesos reales</h3>
+          <p data-i18n="do3.p">Llevo IA generativa y agentes de IA a segmentación, reportes y comunicaciones, siempre con una persona validando lo importante.</p>
+          <ul class="tools"><li data-i18n="t.agents">Agentes de IA</li><li>RAG</li><li>MCP</li><li>Prompt Engineering</li><li>Human-in-the-loop</li></ul>
+        </div>
+        <div class="do-item">
+          <h3 data-i18n="do4.h">Datos para decidir inversión</h3>
+          <p data-i18n="do4.p">Construyo dashboards de marketing intelligence con conversión, costo por lead y rendimiento de campañas para que la dirección invierta donde funciona.</p>
+          <ul class="tools"><li>Looker Studio</li><li>GA4</li><li>Tag Manager</li><li>Clarity</li><li>SQL</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        /* ──────────────────────────────────────
-           MODAL CONTROLS
-        ────────────────────────────────────── */
-        (function() {
-            var modal = document.getElementById('myModal');
-            var openBtn = document.getElementById('plus');
-            var closeBtn = document.getElementById('closeModal');
+  <!-- ================= CÓMO TRABAJO ================= -->
+  <section class="section" id="metodo" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-title" data-i18n="how.title">Cómo trabajo</h2>
+        <p data-i18n="how.intro">Me muevo con comodidad entre negocio y tecnología. El orden importa: primero el problema, después la herramienta.</p>
+      </div>
+      <ol class="steps" style="list-style:none;padding:0">
+        <li class="step">
+          <h3 data-i18n="s1.h">Entender el proceso</h3>
+          <p data-i18n="s1.p">Mapeo cómo funciona hoy y dónde se pierde valor: leads, tiempo o presupuesto.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="s2.h">Traducirlo a requerimientos</h3>
+          <p data-i18n="s2.p">Lo convierto en flujos y documentación funcional que negocio y tecnología entienden igual.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="s3.h">Automatizar e integrar</h3>
+          <p data-i18n="s3.p">Construyo con APIs, webhooks, n8n, Make o Zapier y mido el impacto en tiempo, costo y conversión.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="s4.h">Acompañar la adopción</h3>
+          <p data-i18n="s4.p">Trabajo con los equipos hasta que las herramientas se usan de verdad en el día a día.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-            function openModal() {
-                modal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            }
-            function closeModal() {
-                modal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
+  <!-- ================= FREELANCE ================= -->
+  <section class="section" id="freelance" aria-labelledby="free-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="free-title" data-i18n="free.title">También trabajo como freelance</h2>
+        <p data-i18n="free.intro">En mi tiempo libre, y de vez en cuando, ayudo a empresas a ordenar sus procesos, aplicar IA y construir sus sitios y experiencias web.</p>
+      </div>
+      <div class="free-panel">
+        <div class="free-grid">
+          <div class="free-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h4a3 3 0 0 1 3 3v6"/></svg>
+            <h3 data-i18n="free1.h">Procesos y automatización</h3>
+            <p data-i18n="free1.p">Mapeo cómo trabaja tu equipo y automatizo lo repetitivo con n8n, Make o Zapier, conectado a tu CRM.</p>
+          </div>
+          <div class="free-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M10.5 12h3"/></svg>
+            <h3 data-i18n="free2.h">IA aplicada</h3>
+            <p data-i18n="free2.p">Agentes y flujos con IA generativa para reportes, segmentación o atención, con una persona validando lo importante.</p>
+          </div>
+          <div class="free-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 14l-2 1.5L8 17M16 14l2 1.5-2 1.5"/></svg>
+            <h3 data-i18n="free3.h">Sitios y experiencias web</h3>
+            <p data-i18n="free3.p">Sitios en WordPress o a medida, rápidos, medibles e integrados con tus herramientas de marketing.</p>
+          </div>
+        </div>
+        <div class="free-foot">
+          <p data-i18n="free.note">¿Tienes un proyecto en mente? Escríbeme en LinkedIn y lo conversamos.</p>
+          <a class="btn btn-primary" data-li href="https://www.linkedin.com/in/ander01/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.75-2.75-1.75 0-2.02 1.3-2.02 2.66v5.14h-4v-11Z"/></svg>
+            <span data-i18n="cta.write">Escríbeme en LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            openBtn.addEventListener('click', openModal);
-            closeBtn.addEventListener('click', closeModal);
-            modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
-            });
-        })();
+  <!-- ================= STACK ================= -->
+  <section class="section" id="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stack-title" data-i18n="stack.title">Stack y habilidades</h2>
+        <p data-i18n="stack.intro">Las plataformas y métodos con los que trabajo a diario.</p>
+      </div>
+      <div class="stack" id="skills-list"></div>
+    </div>
+  </section>
 
-        /* ──────────────────────────────────────
-           SCROLL REVEAL
-        ────────────────────────────────────── */
-        (function() {
-            var els = document.querySelectorAll('.reveal, .reveal-stagger');
-            function check() {
-                for (var i = 0; i < els.length; i++) {
-                    if (els[i].getBoundingClientRect().top < window.innerHeight - 80) {
-                        els[i].classList.add('visible');
-                    }
-                }
-            }
-            window.addEventListener('scroll', check);
-            check();
-        })();
+  <!-- ================= FORMACIÓN ================= -->
+  <section class="section" id="formacion" aria-labelledby="edu-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="edu-title" data-i18n="edu.title">Formación</h2>
+        <p data-i18n="edu.intro">Una base en desarrollo web y marketing, y una maestría dedicada a agentes de IA y automatización de procesos.</p>
+      </div>
+      <div class="edu">
+        <div>
+          <h3 data-i18n="edu.h1">Estudios</h3>
+          <ul id="edu-list"></ul>
+        </div>
+        <div>
+          <h3 data-i18n="edu.h2">Certificaciones</h3>
+          <ul id="cert-list"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        /* ──────────────────────────────────────
-           SMOOTH SCROLL — Arrow
-        ────────────────────────────────────── */
-        (function() {
-            var arrow = document.getElementById('arrowCon');
-            if (arrow) {
-                arrow.addEventListener('click', function() {
-                    var target = document.querySelector('.skills-and-info-sec');
-                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-            }
-        })();
-    </script>
-    <!-- End Scripts -->
-     
+  <!-- ================= CTA FINAL ================= -->
+  <section class="closing" id="contacto" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="closing-box">
+        <div>
+          <h2 id="cta-title" data-i18n="end.title">¿Tu stack de marketing y ventas podría rendir más?</h2>
+          <p data-i18n="end.p">Hablemos. En LinkedIn está mi trayectoria completa y es la forma más rápida de contactarme.</p>
+        </div>
+        <a class="btn btn-invert" data-li href="https://www.linkedin.com/in/ander01/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.75-2.75-1.75 0-2.02 1.3-2.02 2.66v5.14h-4v-11Z"/></svg>
+          <span data-i18n="cta.write">Escríbeme en LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <a data-li href="https://www.linkedin.com/in/ander01/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   SKILLS: EDITA AQUÍ
+   ---------------------------------------------------------------------
+   Cada grupo tiene un título en español (es) y en inglés (en), y una
+   lista de skills (items).
+   - Si la skill se escribe igual en los dos idiomas:  'HubSpot'
+   - Si cambia según el idioma:                       { es: 'Segmentación', en: 'Segmentation' }
+   Para añadir una skill, agrégala a la lista separada por coma.
+   Para añadir un grupo, copia un bloque { ... } completo.
+   ===================================================================== */
+var SKILLS = [
+  {
+    es: 'CRM y MarTech', en: 'CRM and MarTech',
+    items: ['Salesforce CRM', 'Salesforce Marketing Cloud', 'HubSpot CRM', 'Adobe Marketo', 'Mailchimp']
+  },
+  {
+    es: 'Marketing Operations', en: 'Marketing Operations',
+    items: ['Lead Management', 'Lead Scoring', 'Lead Nurturing',
+            { es: 'Segmentación', en: 'Segmentation' }, 'Customer Journey',
+            { es: 'Campañas omnicanal', en: 'Omnichannel campaigns' }, 'Revenue Operations']
+  },
+  {
+    es: 'Automatización e integración', en: 'Automation and integration',
+    items: ['n8n', 'Make', 'Zapier', 'REST APIs', 'Webhooks', 'JSON', 'XML',
+            { es: 'Integraciones end-to-end', en: 'End-to-end integrations' }]
+  },
+  {
+    es: 'Inteligencia artificial', en: 'Artificial intelligence',
+    items: [{ es: 'IA generativa', en: 'Generative AI' }, { es: 'Agentes de IA', en: 'AI agents' },
+            'LLM', 'RAG', 'Model Context Protocol', 'Prompt Engineering',
+            'ChatGPT', 'Claude', 'Gemini', 'Claude Code', 'OpenAI Codex', 'Copilot 365']
+  },
+  {
+    es: 'Datos y medición', en: 'Data and measurement',
+    items: ['Looker Studio', 'Google Analytics 4', 'Google Tag Manager', 'Microsoft Clarity', 'SQL',
+            'Marketing Intelligence', 'ROI / ROAS']
+  },
+  {
+    es: 'Gestión y desarrollo web', en: 'Management and web development',
+    items: [{ es: 'Levantamiento de requerimientos', en: 'Requirements gathering' },
+            { es: 'Documentación funcional', en: 'Functional documentation' },
+            'Scrum', 'Kanban', 'Jira', 'WordPress', 'HTML / CSS / JS', 'Figma', 'GitHub']
+  }
+];
+/* ===================== FIN DE SKILLS ===================== */
+
+/* =====================================================================
+   EDUCACIÓN: EDITA AQUÍ
+   ---------------------------------------------------------------------
+   titulo:      el nombre del estudio. Texto simple, o { es: '...', en: '...' }
+   institucion: dónde lo estudiaste
+   anio:        año de finalización (puedes dejarlo vacío: '')
+   destacado:   true para mostrarlo más grande (opcional)
+   El orden de la lista es el orden en que aparece en la página.
+   ===================================================================== */
+var EDUCACION = [
+  {
+    titulo: { es: 'Maestría en Agentes de IA e Hiperautomatización de Procesos',
+              en: 'Master’s in AI Agents and Process Hyperautomation' },
+    institucion: 'EBIS Business Techschool',
+    anio: '2026',
+    destacado: true
+  },
+  {
+    titulo: 'Marketing',
+    institucion: 'Universidad San Marcos (USAM)',
+    anio: '2025'
+  },
+  {
+    titulo: { es: 'Diseño y Desarrollo Web', en: 'Web Design and Development' },
+    institucion: 'Instituto Nacional de Aprendizaje (INA)',
+    anio: '2019'
+  }
+];
+
+/* =====================================================================
+   CERTIFICACIONES: EDITA AQUÍ
+   ---------------------------------------------------------------------
+   titulo: nombre de la certificación. Texto simple, o { es: '...', en: '...' }
+   emisor: quién la otorga
+   anio:   opcional; si no lo pones, no se muestra
+   ===================================================================== */
+var CERTIFICACIONES = [
+  { titulo: 'AI Associate', emisor: 'Salesforce' },
+  { titulo: { es: 'Automatizaciones Low-Code con n8n', en: 'Low-Code Automation with n8n' }, emisor: 'Platzi' },
+  { titulo: 'Young Executives Program', emisor: 'INCAE Business School' },
+  {
+    titulo: { es: 'Liderazgo para Equipos de Alto Desempeño, Herramientas para el Alto Desempeño y Liderazgo de Alto Impacto en Tiempos de Cambio',
+              en: 'High-Performance Team Leadership, Tools for High Performance, and High-Impact Leadership in Times of Change' },
+    emisor: 'INCAE Business School'
+  }
+];
+/* ================ FIN DE EDUCACIÓN Y CERTIFICACIONES ================ */
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var LINKS = {
+    es: 'https://www.linkedin.com/in/ander01/',
+    en: 'https://www.linkedin.com/in/ander01/?locale=en-US'
+  };
+
+  var META = {
+    es: {
+      title: 'Anderson R. | Marketing Operations, CRM y automatización con IA',
+      desc: 'Anderson R.: Marketing Operations y MarTech. CRM (Salesforce, HubSpot, Marketo), integraciones con n8n, Make y Zapier, e IA aplicada a marketing y ventas.',
+      nav: 'Secciones', themeToDark: 'Cambiar a modo oscuro', themeToLight: 'Cambiar a modo claro'
+    },
+    en: {
+      title: 'Anderson R. | Marketing Operations, CRM & AI Automation',
+      desc: 'Anderson R.: Marketing Operations and MarTech. CRM (Salesforce, HubSpot, Marketo), integrations with n8n, Make and Zapier, and AI applied to marketing and sales.',
+      nav: 'Sections', themeToDark: 'Switch to dark mode', themeToLight: 'Switch to light mode'
+    }
+  };
+
+  var EN = {
+    'skip': 'Skip to content',
+    'nav.results': 'Results',
+    'nav.what': 'What I do',
+    'nav.stack': 'Stack',
+    'nav.edu': 'Education',
+    'cta.writeShort': 'Message me on',
+    'cta.find': 'Find me on LinkedIn',
+    'cta.results': 'See results',
+    'cta.write': 'Message me on LinkedIn',
+
+    'hero.role': 'Marketing Operations, CRM and AI automation',
+    'hero.lead': 'I connect marketing, sales and operations into <strong>one system</strong>: CRM, integrations and AI to capture and convert more leads with less manual work and lower technology spend.',
+
+    'pipe.title': 'How I connect a marketing stack',
+    'pipe.live': 'Syncing',
+    'pipe.desc': 'Diagram: website, campaigns, email and webinars flow through n8n, Make and APIs into the CRM, where leads are scored, nurtured and handed off to sales.',
+    'pipe.web': 'Website',
+    'pipe.ads': 'Campaigns',
+    'pipe.auto': 'Automation',
+    'pipe.score': 'Scoring',
+    'pipe.nurt': 'Nurturing',
+    'pipe.sales': 'To sales',
+    'pipe.f1': 'data sources in a single view',
+    'pipe.f2n': '2,000+',
+    'pipe.f2': 'leads per month unified',
+    'pipe.f3': 'time to first follow-up',
+
+    'f1.n': '5+ years',
+    'f1.t': 'in Marketing Operations and MarTech',
+    'f2.t': 'in licensing and technology vendor spend',
+    'f3.n': '40 h/mo',
+    'f3.t': 'of manual work removed through automation',
+    'f4.n': 'Master’s',
+    'f4.t': 'in AI Agents and Process Hyperautomation',
+
+    'res.title': 'Results you can measure',
+    'res.intro': 'Every project starts with a business question and ends with a number. Here are some of them, from higher education and financial services.',
+    'm1.h': 'Annual spend on software licenses and technology vendors',
+    'm1.p': 'I integrated 5 marketing tools with HubSpot CRM using n8n, Zapier, APIs and webhooks, and removed overlapping licenses.',
+    'm2.h': 'Time to first sales follow-up',
+    'm2.p': 'From 48 to 24 hours, with 5 automated flows in Salesforce CRM from first contact to enrollment.',
+    'm3.h': 'Time per task with generative AI',
+    'm3.p': 'Segmentation, reporting and communications that took 1 hour now take 20 minutes.',
+    'm4.h': 'Open rate in optimized segments',
+    'm4.p': 'From 7% to 10%, after redesigning segmentation with 5 lead nurturing and lead scoring workflows in HubSpot.',
+    'm5.h': 'MQL to SQL conversion',
+    'm5.p': 'Across omnichannel campaigns in Adobe Marketo and Salesforce Marketing Cloud for 15+ academic programs.',
+    'm6.h': 'Advertising agency spend',
+    'm6.p': 'With a marketing intelligence dashboard in Looker Studio that commercial leadership uses to decide where to invest.',
+    'w.credix': 'Credix, fintech',
+    'w.incae': 'INCAE Business School, higher education',
+    'lbl.before': 'Before',
+    'lbl.after': 'After',
+    'v1.n': '40 h',
+    'v1.t': 'of manual work removed every month',
+    'v2.n': '2,000+',
+    'v2.t': 'leads per month unified in HubSpot',
+    'v3.n': '800+',
+    'v3.t': 'leads per month from omnichannel campaigns',
+    'v4.n': '50+',
+    'v4.t': 'marketing, sales and operations users supported',
+
+    'do.title': 'What I do',
+    'do.intro': 'When tools don’t talk to each other, you lose leads, time and budget. My job is to make the whole ecosystem work as one system, so every decision is made with reliable data.',
+    'do1.h': 'CRM and marketing automation',
+    'do1.p': 'I run and evolve the CRM as the single source of truth: lead management, scoring, nurturing and the end-to-end customer journey.',
+    'do2.h': 'Integrations and hyperautomation',
+    'do2.p': 'I connect platforms to remove manual tasks, so marketing, sales and operations work on the same data flow.',
+    'do3.h': 'AI applied to real processes',
+    'do3.p': 'I bring generative AI and AI agents into segmentation, reporting and communications, always with a person validating what matters.',
+    'do4.h': 'Data to guide investment',
+    'do4.p': 'I build marketing intelligence dashboards with conversion, cost per lead and campaign performance, so leadership invests where it works.',
+    't.agents': 'AI agents',
+
+    'how.title': 'How I work',
+    'how.intro': 'I move comfortably between business and technology. Order matters: the problem first, then the tool.',
+    's1.h': 'Understand the process',
+    's1.p': 'I map how it works today and where value leaks: leads, time or budget.',
+    's2.h': 'Turn it into requirements',
+    's2.p': 'I translate it into flows and functional documentation that business and tech read the same way.',
+    's3.h': 'Automate and integrate',
+    's3.p': 'I build with APIs, webhooks, n8n, Make or Zapier and measure the impact on time, cost and conversion.',
+    's4.h': 'Drive adoption',
+    's4.p': 'I work with teams until the tools are actually used day to day.',
+
+
+    'stack.title': 'Stack and skills',
+    'stack.intro': 'The platforms and methods I work with every day.',
+
+    'free.title': 'I also take on freelance work',
+    'free.intro': 'In my free time, every now and then, I help companies streamline their processes, apply AI and build their websites and web experiences.',
+    'free1.h': 'Processes and automation',
+    'free1.p': 'I map how your team works and automate the repetitive parts with n8n, Make or Zapier, connected to your CRM.',
+    'free2.h': 'Applied AI',
+    'free2.p': 'Agents and generative AI workflows for reporting, segmentation or customer service, with a person validating what matters.',
+    'free3.h': 'Websites and web experiences',
+    'free3.p': 'WordPress or custom-built sites that are fast, measurable and integrated with your marketing tools.',
+    'free.note': 'Have a project in mind? Message me on LinkedIn and let’s talk.',
+
+    'edu.title': 'Education',
+    'edu.intro': 'A foundation in web development and marketing, and a master’s degree focused on AI agents and process automation.',
+    'edu.h1': 'Degrees',
+    'edu.h2': 'Certifications',
+
+    'end.title': 'Could your marketing and sales stack perform better?',
+    'end.p': 'Let’s talk. My full background is on LinkedIn, and it’s the fastest way to reach me.'
+  };
+
+  var root = document.documentElement;
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  var ES = {};
+  nodes.forEach(function (el) {
+    var k = el.getAttribute('data-i18n');
+    if (!(k in ES)) ES[k] = el.innerHTML;
+  });
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function pick(v, lang) {
+    if (v == null) return '';
+    return typeof v === 'string' ? v : (v[lang] || v.es || v.en || '');
+  }
+  function renderStudies(lang) {
+    var edu = document.getElementById('edu-list');
+    if (edu && window.EDUCACION) {
+      edu.innerHTML = EDUCACION.map(function (e) {
+        return '<li' + (e.destacado ? ' class="edu-highlight"' : '') + '>' +
+          '<span class="t">' + esc(pick(e.titulo, lang)) + '</span>' +
+          '<span class="s">' + esc(e.institucion || '') + '</span>' +
+          (e.anio ? '<span class="y">' + esc(e.anio) + '</span>' : '') + '</li>';
+      }).join('');
+    }
+    var cert = document.getElementById('cert-list');
+    if (cert && window.CERTIFICACIONES) {
+      cert.innerHTML = CERTIFICACIONES.map(function (c) {
+        return '<li><span class="t">' + esc(pick(c.titulo, lang)) + '</span>' +
+          '<span class="s">' + esc(c.emisor || '') + '</span>' +
+          (c.anio ? '<span class="y">' + esc(c.anio) + '</span>' : '') + '</li>';
+      }).join('');
+    }
+  }
+  function renderSkills(lang) {
+    var box = document.getElementById('skills-list');
+    if (!box || !window.SKILLS) return;
+    box.innerHTML = SKILLS.map(function (g) {
+      var items = (g.items || []).map(function (it) {
+        var label = typeof it === 'string' ? it : (it[lang] || it.es || it.en);
+        return '<li>' + esc(label) + '</li>';
+      }).join('');
+      return '<div><h3>' + esc(g[lang] || g.es) + '</h3><ul class="tools">' + items + '</ul></div>';
+    }).join('');
+  }
+
+  var current = 'es';
+  var themeBtn = document.getElementById('themeBtn');
+
+  function updateThemeLabel() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.setAttribute('aria-label', dark ? META[current].themeToLight : META[current].themeToDark);
+  }
+
+  function setLang(lang, persist) {
+    current = lang === 'en' ? 'en' : 'es';
+    var dict = current === 'en' ? EN : ES;
+    nodes.forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (dict[k] != null) el.innerHTML = dict[k];
+    });
+    root.lang = current;
+    document.title = META[current].title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', META[current].desc);
+    var nav = document.querySelector('.nav');
+    if (nav) nav.setAttribute('aria-label', META[current].nav);
+    document.querySelectorAll('[data-li]').forEach(function (a) { a.href = LINKS[current]; });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === current));
+    });
+    renderSkills(current);
+    renderStudies(current);
+    updateThemeLabel();
+  }
+
+  // Al cargar: siempre español y modo claro. (Solo un enlace con ?lang=en abre en inglés.)
+  var param = (location.search.match(/[?&]lang=(es|en)/) || [])[1];
+  setLang(param || 'es');
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    updateThemeLabel();
+  });
+
+  // Borde del header al hacer scroll
+  var header = document.querySelector('.site-header');
+  var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Barras antes/después: se llenan al entrar en pantalla
+  var rows = document.querySelectorAll('.row');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.35 });
+    rows.forEach(function (r) { io.observe(r); });
+  } else {
+    rows.forEach(function (r) { r.classList.add('is-in'); });
+  }
+
+})();
+</script>
 </body>
 </html>
