@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anderson R. | Marketing Operations, CRM y automatización con IA</title>
-<meta name="description" content="Anderson R.: Marketing Operations y MarTech. CRM (Salesforce, HubSpot, Marketo), integraciones con n8n, Make y Zapier, e IA aplicada a marketing y ventas.">
+<title>Anderson R. | IA aplicada y automatización</title>
+<meta name="description" content="Anderson R.: IA aplicada, automatización e integración de sistemas. Arquitectura con n8n y APIs, IA generativa, agentes y RAG, con criterios de producción y human-in-the-loop.">
 <!--
   ===== VISTA PREVIA AL COMPARTIR Y FAVICON =====
-  Si tu URL de GitHub Pages no es https://ander01.github.io/
-  reemplaza "https://ander01.github.io/" en las 4 líneas que lo usan (canonical, og:url, og:image, twitter:image).
+  La URL de este sitio es https://gaku12.github.io/my-resume/
+  Si algún día cambia, reemplázala en las 4 líneas que la usan (canonical, og:url, og:image, twitter:image).
   Las imágenes (og-image.png, favicon.ico, favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png)
   y site.webmanifest van en la misma carpeta que este index.html.
 -->
-<link rel="canonical" href="https://ander01.github.io/">
+<link rel="canonical" href="https://gaku12.github.io/my-resume/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anderson R.">
-<meta property="og:url" content="https://ander01.github.io/">
-<meta property="og:title" content="Anderson R. | Marketing Operations, CRM y automatización con IA">
-<meta property="og:description" content="Conecto marketing, ventas y operación con CRM, automatización e IA. −96% en gasto de licencias tecnológicas, −50% en tiempo de seguimiento comercial.">
-<meta property="og:image" content="https://ander01.github.io/og-image.png">
+<meta property="og:url" content="https://gaku12.github.io/my-resume/">
+<meta property="og:title" content="Anderson R. | IA aplicada y automatización">
+<meta property="og:description" content="Llevo la IA y la automatización del piloto a producción. −96% en gasto de licencias tecnológicas, −67% de tiempo por tarea con IA generativa.">
+<meta property="og:image" content="https://gaku12.github.io/my-resume/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Anderson R., Marketing Operations, CRM y automatización con IA">
+<meta property="og:image:alt" content="Anderson R., IA aplicada y automatización">
 <meta property="og:locale" content="es_LA">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Anderson R. | Marketing Operations, CRM y automatización con IA">
-<meta name="twitter:description" content="Conecto marketing, ventas y operación con CRM, automatización e IA.">
-<meta name="twitter:image" content="https://ander01.github.io/og-image.png">
+<meta name="twitter:title" content="Anderson R. | IA aplicada y automatización">
+<meta name="twitter:description" content="Llevo la IA y la automatización del piloto a producción, con gobierno y human-in-the-loop.">
+<meta name="twitter:image" content="https://gaku12.github.io/my-resume/og-image.png">
 <meta name="theme-color" content="#EEF0EA">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -227,7 +227,7 @@ section[id] { scroll-margin-top: 84px; }
   font-size: var(--step-2); font-weight: 700; font-stretch: 80%;
   letter-spacing: -.01em; font-variant-numeric: tabular-nums;
 }
-.facts dd { color: var(--ink-3); font-size: var(--step--1); line-height: 1.4; margin-top: .2rem; max-width: 22ch; }
+.facts dd { color: var(--ink-3); font-size: var(--step--1); line-height: 1.4; margin-top: .2rem; max-width: 24ch; }
 
 /* Pipeline schematic */
 .pipe {
@@ -239,7 +239,7 @@ section[id] { scroll-margin-top: 84px; }
   padding: 1rem 1.25rem; border-bottom: 1px solid var(--line);
 }
 .pipe-title { font-size: var(--step--1); font-weight: 600; }
-.pipe-live { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; color: var(--ink-3); }
+.pipe-live { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; color: var(--ink-3); white-space: nowrap; }
 .pipe-live::before {
   content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--signal);
   animation: pulse 2.4s ease-in-out infinite;
@@ -265,7 +265,7 @@ section[id] { scroll-margin-top: 84px; }
 }
 .pipe-foot > div { padding: .9rem 1.25rem 1rem; }
 .pipe-foot > div + div { border-left: 1px solid var(--line); }
-.pipe-foot b { display: block; font-size: var(--step-1); font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; }
+.pipe-foot b { display: block; white-space: nowrap; font-size: var(--step-1); font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; }
 .pipe-foot span { display: block; font-size: .8rem; color: var(--ink-3); line-height: 1.35; margin-top: .15rem; }
 
 /* Hero page-load sequence (único momento orquestado) */
@@ -309,7 +309,7 @@ section[id] { scroll-margin-top: 84px; }
 .num {
   font-size: var(--step-num); font-weight: 750; font-stretch: 62%;
   line-height: .85; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
-  color: var(--accent);
+  color: var(--accent); white-space: nowrap;
 }
 .row h3 { font-size: var(--step-1); font-weight: 600; line-height: 1.3; letter-spacing: -.005em; }
 .row p { color: var(--ink-2); margin-top: .35rem; max-width: 56ch; }
@@ -358,6 +358,23 @@ section[id] { scroll-margin-top: 84px; }
 .step:last-child::after { display: none; }
 .step h3 { font-size: var(--step-1); font-weight: 700; letter-spacing: -.01em; }
 .step p { color: var(--ink-2); margin-top: .5rem; max-width: 30ch; }
+
+/* Projects */
+.proj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.proj {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m);
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2rem);
+  transition: background-color .3s ease, border-color .3s ease;
+}
+.proj-tag {
+  align-self: flex-start; font-size: .75rem; font-weight: 600; letter-spacing: .02em;
+  color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .25rem .65rem;
+  margin-bottom: 1.1rem;
+}
+.proj h3 { font-size: var(--step-1); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.proj p { color: var(--ink-2); margin-top: .7rem; }
+.proj .tools { margin-top: auto; padding-top: 1.25rem; }
 
 /* Freelance */
 .free-panel {
@@ -439,6 +456,7 @@ section[id] { scroll-margin-top: 84px; }
   .volume { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 0; }
   .step:nth-child(2)::after { display: none; }
+  .proj-grid { grid-template-columns: minmax(0, 1fr); }
   .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .edu { grid-template-columns: minmax(0, 1fr); }
   .free-grid { grid-template-columns: minmax(0, 1fr); }
@@ -462,9 +480,9 @@ section[id] { scroll-margin-top: 84px; }
   .pipe-foot > div { padding: .8rem .75rem .9rem; }
   .hero-cta .btn, .free-foot .btn { flex: 1 1 100%; justify-content: center; }
   .pipe-svg { padding-inline: .25rem; }
-  .pipe-svg .t-s { font-size: 15px; }
-  .pipe-svg .t-xs { font-size: 13px; }
-  .pipe-svg .t-b { font-size: 16px; }
+  .pipe-svg .t-s { font-size: 14px; }
+  .pipe-svg .t-xs { font-size: 12.5px; }
+  .pipe-svg .t-b { font-size: 15px; }
   .pipe-head { padding: .9rem 1rem; }
 }
 @media (max-width: 380px) {
@@ -503,7 +521,7 @@ section[id] { scroll-margin-top: 84px; }
     <nav class="nav" aria-label="Secciones">
       <a href="#resultados" data-i18n="nav.results">Resultados</a>
       <a href="#que-hago" data-i18n="nav.what">Qué hago</a>
-      <a href="#freelance">Freelance</a>
+      <a href="#proyectos" data-i18n="nav.projects">Proyectos de IA</a>
       <a href="#stack" data-i18n="nav.stack">Stack</a>
       <a href="#formacion" data-i18n="nav.edu">Formación</a>
     </nav>
@@ -531,12 +549,12 @@ section[id] { scroll-margin-top: 84px; }
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="hero-role" data-i18n="hero.role">Marketing Operations, CRM y automatización con IA</p>
+          <p class="hero-role" data-i18n="hero.role">IA aplicada, automatización y liderazgo técnico</p>
           <h1 class="hero-name" id="hero-title">
             <span class="line"><span>Anderson</span></span>
             <span class="line"><span>R.</span></span>
           </h1>
-          <p class="hero-lead" data-i18n="hero.lead">Conecto marketing, ventas y operación en <strong>un solo sistema</strong>: CRM, integraciones e IA para captar y convertir más leads con menos trabajo manual y menos gasto en tecnología.</p>
+          <p class="hero-lead" data-i18n="hero.lead">Llevo la IA y la automatización <strong>del piloto a producción</strong>: diseño la arquitectura, integro los sistemas y opero cada solución con controles que permiten confiar en ella.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" data-li href="https://www.linkedin.com/in/ander01/" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.75-2.75-1.75 0-2.02 1.3-2.02 2.66v5.14h-4v-11Z"/></svg>
@@ -548,12 +566,12 @@ section[id] { scroll-margin-top: 84px; }
 
         <figure class="pipe" aria-labelledby="pipe-cap">
           <figcaption class="pipe-head">
-            <span class="pipe-title" id="pipe-cap" data-i18n="pipe.title">Cómo conecto un stack de marketing</span>
-            <span class="pipe-live" data-i18n="pipe.live">Sincronizando</span>
+            <span class="pipe-title" id="pipe-cap" data-i18n="pipe.title">Cómo llevo una solución de IA a producción</span>
+            <span class="pipe-live" data-i18n="pipe.live">En producción</span>
           </figcaption>
           <div class="pipe-svg">
             <svg viewBox="0 14 440 248" role="img" aria-labelledby="pipe-desc">
-              <desc id="pipe-desc" data-i18n="pipe.desc">Diagrama: sitio web, campañas, email y webinars fluyen a través de n8n, Make y APIs hacia el CRM, donde se califican, nutren y pasan a ventas.</desc>
+              <desc id="pipe-desc" data-i18n="pipe.desc">Diagrama: CRM y ERP, documentos, formularios y APIs externas fluyen a través de n8n, Docker y webhooks hacia modelos de IA generativa, con validación humana y alertas antes de llegar a producción.</desc>
               <!-- Wires (dibujo inicial) -->
               <g>
                 <path class="wire" pathLength="1" d="M102 47 C128 47 124 145 150 145"/>
@@ -572,29 +590,29 @@ section[id] { scroll-margin-top: 84px; }
               </g>
               <!-- Fuentes -->
               <rect class="node" x="6" y="29" width="96" height="36" rx="7"/>
-              <text class="t-s" x="54" y="51.5" text-anchor="middle" data-i18n="pipe.web">Sitio web</text>
+              <text class="t-s" x="54" y="51.5" text-anchor="middle">CRM / ERP</text>
               <rect class="node" x="6" y="89" width="96" height="36" rx="7"/>
-              <text class="t-s" x="54" y="111.5" text-anchor="middle" data-i18n="pipe.ads">Campañas</text>
+              <text class="t-s" x="54" y="111.5" text-anchor="middle" data-i18n="pipe.docs">Documentos</text>
               <rect class="node" x="6" y="149" width="96" height="36" rx="7"/>
-              <text class="t-s" x="54" y="171.5" text-anchor="middle">Email</text>
+              <text class="t-s" x="54" y="171.5" text-anchor="middle" data-i18n="pipe.forms">Formularios</text>
               <rect class="node" x="6" y="209" width="96" height="36" rx="7"/>
-              <text class="t-s" x="54" y="231.5" text-anchor="middle">Webinars</text>
+              <text class="t-s" x="54" y="231.5" text-anchor="middle">APIs</text>
               <!-- Orquestación -->
               <rect class="node node-hub" x="150" y="99" width="118" height="92" rx="10"/>
-              <text class="t-xs" x="209" y="125" text-anchor="middle" data-i18n="pipe.auto">Automatización</text>
-              <text class="t-b" x="209" y="148" text-anchor="middle">n8n / Make</text>
+              <text class="t-xs" x="209" y="125" text-anchor="middle" data-i18n="pipe.orch">Orquestación</text>
+              <text class="t-b" x="209" y="148" text-anchor="middle">n8n · Docker</text>
               <text class="t-xs" x="209" y="168" text-anchor="middle">APIs, webhooks</text>
-              <!-- CRM -->
+              <!-- IA + controles -->
               <rect class="node node-crm" x="316" y="69" width="118" height="152" rx="10"/>
-              <text class="t-xl" x="330" y="99">CRM</text>
-              <text class="t-xs" x="330" y="116">HubSpot</text>
-              <text class="t-xs" x="330" y="133">Salesforce</text>
+              <text class="t-xl" x="330" y="99" data-i18n="pipe.ai">IA</text>
+              <text class="t-xs" x="330" y="116">Gemini · OpenAI</text>
+              <text class="t-xs" x="330" y="133">LLM · RAG</text>
               <rect class="tick" x="330" y="152" width="8" height="8" rx="2"/>
-              <text class="t-s" x="345" y="160" data-i18n="pipe.score">Scoring</text>
+              <text class="t-s" x="345" y="160" data-i18n="pipe.hitl">Validación</text>
               <rect class="tick" x="330" y="174" width="8" height="8" rx="2"/>
-              <text class="t-s" x="345" y="182" data-i18n="pipe.nurt">Nurturing</text>
+              <text class="t-s" x="345" y="182" data-i18n="pipe.alerts">Alertas</text>
               <rect class="tick" x="330" y="196" width="8" height="8" rx="2"/>
-              <text class="t-s" x="345" y="204" data-i18n="pipe.sales">A ventas</text>
+              <text class="t-s" x="345" y="204" data-i18n="pipe.prod">Producción</text>
               <!-- Paquetes de datos -->
               <circle class="packet" r="3.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.8s"/><animateMotion dur="2.6s" begin="1.8s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
               <circle class="packet" r="3.5" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.4s"/><animateMotion dur="2.6s" begin="2.4s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
@@ -604,18 +622,18 @@ section[id] { scroll-margin-top: 84px; }
             </svg>
           </div>
           <div class="pipe-foot">
-            <div><b>3 → 1</b><span data-i18n="pipe.f1">fuentes de datos en una sola vista</span></div>
-            <div><b data-i18n="pipe.f2n">2.000+</b><span data-i18n="pipe.f2">leads al mes unificados</span></div>
-            <div><b>−50%</b><span data-i18n="pipe.f3">tiempo al primer seguimiento</span></div>
+            <div><b>3 → 1</b><span data-i18n="pipe.f1">fuentes de datos en una fuente única</span></div>
+            <div><b>dev/prod</b><span data-i18n="pipe.f2">ambientes separados, secretos y alertas</span></div>
+            <div><b>−67%</b><span data-i18n="pipe.f3">tiempo por tarea con IA generativa</span></div>
           </div>
         </figure>
       </div>
 
       <dl class="facts">
-        <div><dt data-i18n="f1.n">+5 años</dt><dd data-i18n="f1.t">en Marketing Operations y MarTech</dd></div>
+        <div><dt data-i18n="f1.n">+5 años</dt><dd data-i18n="f1.t">en automatización, integración e IA aplicada</dd></div>
         <div><dt>−96%</dt><dd data-i18n="f2.t">de gasto en licencias y proveedores tecnológicos</dd></div>
         <div><dt data-i18n="f3.n">40 h/mes</dt><dd data-i18n="f3.t">de trabajo manual eliminadas con automatización</dd></div>
-        <div><dt data-i18n="f4.n">Maestría</dt><dd data-i18n="f4.t">en Agentes de IA e Hiperautomatización de Procesos</dd></div>
+        <div><dt data-i18n="f4.n">Equipo de 3</dt><dd data-i18n="f4.t">liderado técnicamente, más proveedores de Salesforce</dd></div>
       </dl>
     </div>
   </section>
@@ -625,7 +643,7 @@ section[id] { scroll-margin-top: 84px; }
     <div class="wrap">
       <div class="section-head">
         <h2 id="res-title" data-i18n="res.title">Resultados que se pueden medir</h2>
-        <p data-i18n="res.intro">Cada proyecto empieza con una pregunta de negocio y termina con un número. Estos son algunos, en educación superior y en servicios financieros.</p>
+        <p data-i18n="res.intro">Cada solución empieza con un problema de negocio y termina en producción, con un número que la respalda. Algunos ejemplos en servicios financieros y educación superior.</p>
       </div>
 
       <div class="ledger">
@@ -633,7 +651,7 @@ section[id] { scroll-margin-top: 84px; }
           <div class="num">−96%</div>
           <div>
             <h3 data-i18n="m1.h">Gasto anual en licencias y proveedores tecnológicos</h3>
-            <p data-i18n="m1.p">Integré 5 herramientas de marketing con HubSpot CRM mediante n8n, Zapier, APIs y webhooks, y eliminé licencias que se duplicaban.</p>
+            <p data-i18n="m1.p">Propuse y defendí ante la dirección integrar en lugar de comprar: reemplacé 5 herramientas por integraciones con HubSpot CRM mediante n8n, Zapier, APIs y webhooks.</p>
             <span class="where" data-i18n="w.credix">Credix, fintech</span>
           </div>
           <div class="bars" aria-hidden="true">
@@ -643,23 +661,10 @@ section[id] { scroll-margin-top: 84px; }
         </div>
 
         <div class="row">
-          <div class="num">−50%</div>
-          <div>
-            <h3 data-i18n="m2.h">Tiempo hasta el primer seguimiento comercial</h3>
-            <p data-i18n="m2.p">De 48 a 24 horas, con 5 flujos automatizados en Salesforce CRM desde el primer contacto hasta la matrícula.</p>
-            <span class="where" data-i18n="w.incae">INCAE Business School, educación superior</span>
-          </div>
-          <div class="bars" aria-hidden="true">
-            <div class="bars-row"><span data-i18n="lbl.before">Antes</span><div class="track"><i class="fill" style="--w:100%"></i></div></div>
-            <div class="bars-row"><span data-i18n="lbl.after">Después</span><div class="track"><i class="fill after" style="--w:50%"></i></div></div>
-          </div>
-        </div>
-
-        <div class="row">
           <div class="num">−67%</div>
           <div>
-            <h3 data-i18n="m3.h">Tiempo por tarea con IA generativa</h3>
-            <p data-i18n="m3.p">Segmentación, reportes y comunicaciones que tomaban 1 hora hoy se resuelven en 20 minutos.</p>
+            <h3 data-i18n="m2.h">Tiempo por tarea con IA generativa</h3>
+            <p data-i18n="m2.p">2 automatizaciones sobre Gemini API con salidas JSON estructuradas y validación human-in-the-loop: segmentación, reportes y comunicaciones pasaron de 1 hora a 20 minutos.</p>
             <span class="where" data-i18n="w.credix">Credix, fintech</span>
           </div>
           <div class="bars" aria-hidden="true">
@@ -669,50 +674,37 @@ section[id] { scroll-margin-top: 84px; }
         </div>
 
         <div class="row">
-          <div class="num">+43%</div>
+          <div class="num">3→1</div>
           <div>
-            <h3 data-i18n="m4.h">Tasa de apertura en los segmentos optimizados</h3>
-            <p data-i18n="m4.p">Del 7% al 10%, rediseñando la segmentación con 5 workflows de lead nurturing y lead scoring en HubSpot.</p>
-            <span class="where" data-i18n="w.credix">Credix, fintech</span>
-          </div>
-          <div class="bars" aria-hidden="true">
-            <div class="bars-row"><span data-i18n="lbl.before">Antes</span><div class="track"><i class="fill" style="--w:70%"></i></div></div>
-            <div class="bars-row"><span data-i18n="lbl.after">Después</span><div class="track"><i class="fill after" style="--w:100%"></i></div></div>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="num">~20%</div>
-          <div>
-            <h3 data-i18n="m5.h">Conversión de MQL a SQL</h3>
-            <p data-i18n="m5.p">En campañas omnicanal con Adobe Marketo y Salesforce Marketing Cloud para más de 15 programas académicos.</p>
-            <span class="where" data-i18n="w.incae">INCAE Business School, educación superior</span>
-          </div>
-          <div class="bars" aria-hidden="true">
-            <div class="bars-row"><span>MQL</span><div class="track"><i class="fill" style="--w:100%"></i></div></div>
-            <div class="bars-row"><span>SQL</span><div class="track"><i class="fill after" style="--w:20%"></i></div></div>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="num">−10%</div>
-          <div>
-            <h3 data-i18n="m6.h">Gasto en agencias de publicidad</h3>
-            <p data-i18n="m6.p">Con un dashboard de marketing intelligence en Looker Studio que la dirección comercial usa para decidir dónde invertir.</p>
+            <h3 data-i18n="m3.h">Fuentes de datos unificadas en una fuente única</h3>
+            <p data-i18n="m3.p">Diseñé la arquitectura de integración que reúne 3 fuentes de datos y más de 2.000 leads al mes en una sola vista sobre HubSpot CRM.</p>
             <span class="where" data-i18n="w.credix">Credix, fintech</span>
           </div>
           <div class="bars" aria-hidden="true">
             <div class="bars-row"><span data-i18n="lbl.before">Antes</span><div class="track"><i class="fill" style="--w:100%"></i></div></div>
-            <div class="bars-row"><span data-i18n="lbl.after">Después</span><div class="track"><i class="fill after" style="--w:90%"></i></div></div>
+            <div class="bars-row"><span data-i18n="lbl.after">Después</span><div class="track"><i class="fill after" style="--w:33%"></i></div></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="num">−50%</div>
+          <div>
+            <h3 data-i18n="m4.h">Tiempo de respuesta de un proceso automatizado</h3>
+            <p data-i18n="m4.p">De 48 a 24 horas en el primer seguimiento a prospectos, con 5 flujos automatizados en Salesforce CRM del primer contacto a la matrícula.</p>
+            <span class="where" data-i18n="w.incae">INCAE Business School, educación superior</span>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div class="bars-row"><span data-i18n="lbl.before">Antes</span><div class="track"><i class="fill" style="--w:100%"></i></div></div>
+            <div class="bars-row"><span data-i18n="lbl.after">Después</span><div class="track"><i class="fill after" style="--w:50%"></i></div></div>
           </div>
         </div>
       </div>
 
       <div class="volume">
-        <div><b data-i18n="v1.n">40 h</b><span data-i18n="v1.t">de trabajo manual eliminadas cada mes</span></div>
-        <div><b data-i18n="v2.n">2.000+</b><span data-i18n="v2.t">leads al mes unificados en HubSpot</span></div>
-        <div><b data-i18n="v3.n">800+</b><span data-i18n="v3.t">leads al mes desde campañas omnicanal</span></div>
-        <div><b data-i18n="v4.n">50+</b><span data-i18n="v4.t">usuarios de marketing, ventas y operación atendidos</span></div>
+        <div><b data-i18n="v1.n">40 h</b><span data-i18n="v1.t">de trabajo manual eliminadas cada mes con 4 automatizaciones</span></div>
+        <div><b>5</b><span data-i18n="v2.t">integraciones entre plataformas empresariales</span></div>
+        <div><b data-i18n="v3.n">50+</b><span data-i18n="v3.t">usuarios en las plataformas que operé con mi equipo</span></div>
+        <div><b>3</b><span data-i18n="v4.t">sitios web integrados al backend con n8n</span></div>
       </div>
     </div>
   </section>
@@ -722,28 +714,28 @@ section[id] { scroll-margin-top: 84px; }
     <div class="wrap">
       <div class="section-head">
         <h2 id="do-title" data-i18n="do.title">Qué hago</h2>
-        <p data-i18n="do.intro">Cuando las herramientas no se hablan, se pierden leads, tiempo y presupuesto. Mi trabajo es que el ecosistema funcione como un solo sistema y que cada decisión se tome con datos confiables.</p>
+        <p data-i18n="do.intro">Muchas empresas ya probaron la IA, pero pocas la tienen funcionando en producción, integrada a sus sistemas y con controles. Ese es el espacio en el que trabajo.</p>
       </div>
       <div class="do-grid">
         <div class="do-item">
-          <h3 data-i18n="do1.h">CRM y marketing automation</h3>
-          <p data-i18n="do1.p">Administro y evoluciono el CRM como fuente única de datos: lead management, scoring, nurturing y customer journey de punta a punta.</p>
-          <ul class="tools"><li>Salesforce CRM</li><li>HubSpot</li><li>Marketing Cloud</li><li>Marketo</li><li>Mailchimp</li></ul>
+          <h3 data-i18n="do1.h">Arquitectura de soluciones e integración</h3>
+          <p data-i18n="do1.p">Levanto requerimientos con los dueños de proceso, elijo el patrón adecuado (workflow, integración, low-code, IA generativa o RAG) y decido cuándo construir, comprar o integrar.</p>
+          <ul class="tools"><li>n8n</li><li>REST APIs</li><li>Webhooks</li><li>JSON</li><li>Make</li><li>Zapier</li></ul>
         </div>
         <div class="do-item">
-          <h3 data-i18n="do2.h">Integraciones e hiperautomatización</h3>
-          <p data-i18n="do2.p">Conecto plataformas para eliminar tareas manuales y que marketing, ventas y operación trabajen sobre el mismo flujo de datos.</p>
-          <ul class="tools"><li>n8n</li><li>Make</li><li>Zapier</li><li>REST APIs</li><li>Webhooks</li></ul>
+          <h3 data-i18n="do2.h">IA generativa, agentes y RAG</h3>
+          <p data-i18n="do2.p">Llevo modelos de lenguaje a procesos reales con salidas estructuradas, recuperación de conocimiento y una persona validando lo importante.</p>
+          <ul class="tools"><li>Gemini API</li><li>OpenAI API</li><li>RAG</li><li>Supabase</li><li>Prompt Engineering</li></ul>
         </div>
         <div class="do-item">
-          <h3 data-i18n="do3.h">IA aplicada a procesos reales</h3>
-          <p data-i18n="do3.p">Llevo IA generativa y agentes de IA a segmentación, reportes y comunicaciones, siempre con una persona validando lo importante.</p>
-          <ul class="tools"><li data-i18n="t.agents">Agentes de IA</li><li>RAG</li><li>MCP</li><li>Prompt Engineering</li><li>Human-in-the-loop</li></ul>
+          <h3 data-i18n="do3.h">Automatización con criterios de producción</h3>
+          <p data-i18n="do3.p">Ambientes separados de desarrollo y producción, gestión de secretos, manejo de errores y alertas, pruebas smoke y UAT, y runbooks versionados, en coordinación con ciberseguridad y TI.</p>
+          <ul class="tools"><li>Docker</li><li>Git</li><li>GitHub</li><li>UAT</li><li>Human-in-the-loop</li></ul>
         </div>
         <div class="do-item">
-          <h3 data-i18n="do4.h">Datos para decidir inversión</h3>
-          <p data-i18n="do4.p">Construyo dashboards de marketing intelligence con conversión, costo por lead y rendimiento de campañas para que la dirección invierta donde funciona.</p>
-          <ul class="tools"><li>Looker Studio</li><li>GA4</li><li>Tag Manager</li><li>Clarity</li><li>SQL</li></ul>
+          <h3 data-i18n="do4.h">Liderazgo técnico</h3>
+          <p data-i18n="do4.p">Lideré un equipo de 3 personas y gestioné proveedores que desarrollaban en Salesforce: validar la calidad de sus entregables, sus pruebas UAT y sus pases a producción.</p>
+          <ul class="tools"><li>Salesforce CRM</li><li>Marketing Cloud</li><li>HubSpot CRM</li><li data-i18n="t.vendors">Gestión de proveedores</li></ul>
         </div>
       </div>
     </div>
@@ -754,26 +746,56 @@ section[id] { scroll-margin-top: 84px; }
     <div class="wrap">
       <div class="section-head">
         <h2 id="how-title" data-i18n="how.title">Cómo trabajo</h2>
-        <p data-i18n="how.intro">Me muevo con comodidad entre negocio y tecnología. El orden importa: primero el problema, después la herramienta.</p>
+        <p data-i18n="how.intro">Me muevo con comodidad entre negocio y tecnología. El orden importa: primero el problema, después el patrón y por último la herramienta.</p>
       </div>
       <ol class="steps" style="list-style:none;padding:0">
         <li class="step">
-          <h3 data-i18n="s1.h">Entender el proceso</h3>
-          <p data-i18n="s1.p">Mapeo cómo funciona hoy y dónde se pierde valor: leads, tiempo o presupuesto.</p>
+          <h3 data-i18n="s1.h">Discovery</h3>
+          <p data-i18n="s1.p">Entiendo el proceso con sus dueños y defino qué hay que resolver y cómo se va a medir.</p>
         </li>
         <li class="step">
-          <h3 data-i18n="s2.h">Traducirlo a requerimientos</h3>
-          <p data-i18n="s2.p">Lo convierto en flujos y documentación funcional que negocio y tecnología entienden igual.</p>
+          <h3 data-i18n="s2.h">Arquitectura</h3>
+          <p data-i18n="s2.p">Elijo el patrón y decido si conviene construir, comprar o integrar, pensando en costo y mantenimiento.</p>
         </li>
         <li class="step">
-          <h3 data-i18n="s3.h">Automatizar e integrar</h3>
-          <p data-i18n="s3.p">Construyo con APIs, webhooks, n8n, Make o Zapier y mido el impacto en tiempo, costo y conversión.</p>
+          <h3 data-i18n="s3.h">Construcción y pruebas</h3>
+          <p data-i18n="s3.p">Construyo en desarrollo, con secretos protegidos y manejo de errores, y paso por pruebas smoke y UAT antes de producción.</p>
         </li>
         <li class="step">
-          <h3 data-i18n="s4.h">Acompañar la adopción</h3>
-          <p data-i18n="s4.p">Trabajo con los equipos hasta que las herramientas se usan de verdad en el día a día.</p>
+          <h3 data-i18n="s4.h">Operación y mejora</h3>
+          <p data-i18n="s4.p">Alertas, runbooks versionados, resolución de incidentes y medición del beneficio real.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ================= PROYECTOS DE IA ================= -->
+  <section class="section" id="proyectos" aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="proj-title" data-i18n="proj.title">Proyectos de IA y automatización</h2>
+        <p data-i18n="proj.intro">Proyectos de la Maestría en Agentes de IA e Hiperautomatización de Procesos, donde exploré patrones que complementan lo que hago en producción.</p>
+      </div>
+      <div class="proj-grid">
+        <article class="proj">
+          <span class="proj-tag" data-i18n="proj.tag">Proyecto académico</span>
+          <h3 data-i18n="p1.h">Asistente RAG de recuperación de conocimiento</h3>
+          <p data-i18n="p1.p">Asistente que responde preguntas a partir de una base de conocimiento, orquestado en n8n, con Supabase como base vectorial y embeddings de OpenAI. Evalué la calidad de las respuestas con pruebas comparativas de temperatura del modelo.</p>
+          <ul class="tools"><li>n8n</li><li>Supabase</li><li>OpenAI</li><li>RAG</li></ul>
+        </article>
+        <article class="proj">
+          <span class="proj-tag" data-i18n="proj.tag">Proyecto académico</span>
+          <h3 data-i18n="p2.h">Gestión documental con Power Platform</h3>
+          <p data-i18n="p2.p">Automatización de la gestión documental de un caso de negocio con Power Automate, Power Apps y Dataverse, con Microsoft Copilot y alertas al equipo interno por Microsoft Teams.</p>
+          <ul class="tools"><li>Power Automate</li><li>Power Apps</li><li>Dataverse</li><li>Copilot</li></ul>
+        </article>
+        <article class="proj">
+          <span class="proj-tag" data-i18n="proj.tag2">Proyecto final</span>
+          <h3 data-i18n="p3.h">Entrada de clientes con IA para una empresa de logística</h3>
+          <p data-i18n="p3.p">Automatización de la entrada de clientes, desde la recepción de la información hasta su registro en el ERP, con n8n como orquestador, OpenAI GPT API y Odoo.</p>
+          <ul class="tools"><li>n8n</li><li>OpenAI GPT API</li><li>Odoo</li></ul>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -789,17 +811,17 @@ section[id] { scroll-margin-top: 84px; }
           <div class="free-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h4a3 3 0 0 1 3 3v6"/></svg>
             <h3 data-i18n="free1.h">Procesos y automatización</h3>
-            <p data-i18n="free1.p">Mapeo cómo trabaja tu equipo y automatizo lo repetitivo con n8n, Make o Zapier, conectado a tu CRM.</p>
+            <p data-i18n="free1.p">Mapeo cómo trabaja tu equipo y automatizo lo repetitivo con n8n, Make o Zapier, conectado a los sistemas que ya usas.</p>
           </div>
           <div class="free-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M10.5 12h3"/></svg>
             <h3 data-i18n="free2.h">IA aplicada</h3>
-            <p data-i18n="free2.p">Agentes y flujos con IA generativa para reportes, segmentación o atención, con una persona validando lo importante.</p>
+            <p data-i18n="free2.p">Flujos con IA generativa y asistentes con tu propio conocimiento (RAG), con una persona validando lo importante.</p>
           </div>
           <div class="free-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 14l-2 1.5L8 17M16 14l2 1.5-2 1.5"/></svg>
             <h3 data-i18n="free3.h">Sitios y experiencias web</h3>
-            <p data-i18n="free3.p">Sitios en WordPress o a medida, rápidos, medibles e integrados con tus herramientas de marketing.</p>
+            <p data-i18n="free3.p">Sitios en WordPress o a medida, rápidos, medibles e integrados con tus herramientas y tu backend.</p>
           </div>
         </div>
         <div class="free-foot">
@@ -818,7 +840,7 @@ section[id] { scroll-margin-top: 84px; }
     <div class="wrap">
       <div class="section-head">
         <h2 id="stack-title" data-i18n="stack.title">Stack y habilidades</h2>
-        <p data-i18n="stack.intro">Las plataformas y métodos con los que trabajo a diario.</p>
+        <p data-i18n="stack.intro">Las plataformas, prácticas y herramientas con las que trabajo.</p>
       </div>
       <div class="stack" id="skills-list"></div>
     </div>
@@ -829,7 +851,7 @@ section[id] { scroll-margin-top: 84px; }
     <div class="wrap">
       <div class="section-head">
         <h2 id="edu-title" data-i18n="edu.title">Formación</h2>
-        <p data-i18n="edu.intro">Una base en desarrollo web y marketing, y una maestría dedicada a agentes de IA y automatización de procesos.</p>
+        <p data-i18n="edu.intro">Una maestría dedicada a agentes de IA y automatización de procesos, sobre una base en desarrollo web y marketing.</p>
       </div>
       <div class="edu">
         <div>
@@ -849,7 +871,7 @@ section[id] { scroll-margin-top: 84px; }
     <div class="wrap">
       <div class="closing-box">
         <div>
-          <h2 id="cta-title" data-i18n="end.title">¿Tu stack de marketing y ventas podría rendir más?</h2>
+          <h2 id="cta-title" data-i18n="end.title">¿Tu equipo necesita llevar la IA a producción?</h2>
           <p data-i18n="end.p">Hablemos. En LinkedIn está mi trayectoria completa y es la forma más rápida de contactarme.</p>
         </div>
         <a class="btn btn-invert" data-li href="https://www.linkedin.com/in/ander01/" target="_blank" rel="noopener">
@@ -873,43 +895,47 @@ section[id] { scroll-margin-top: 84px; }
    ---------------------------------------------------------------------
    Cada grupo tiene un título en español (es) y en inglés (en), y una
    lista de skills (items).
-   - Si la skill se escribe igual en los dos idiomas:  'HubSpot'
-   - Si cambia según el idioma:                       { es: 'Segmentación', en: 'Segmentation' }
+   - Si la skill se escribe igual en los dos idiomas:  'n8n'
+   - Si cambia según el idioma:                       { es: 'Agentes de IA', en: 'AI agents' }
    Para añadir una skill, agrégala a la lista separada por coma.
    Para añadir un grupo, copia un bloque { ... } completo.
    ===================================================================== */
 var SKILLS = [
   {
-    es: 'CRM y MarTech', en: 'CRM and MarTech',
-    items: ['Salesforce CRM', 'Salesforce Marketing Cloud', 'HubSpot CRM', 'Adobe Marketo', 'Mailchimp']
-  },
-  {
-    es: 'Marketing Operations', en: 'Marketing Operations',
-    items: ['Lead Management', 'Lead Scoring', 'Lead Nurturing',
-            { es: 'Segmentación', en: 'Segmentation' }, 'Customer Journey',
-            { es: 'Campañas omnicanal', en: 'Omnichannel campaigns' }, 'Revenue Operations']
+    es: 'Arquitectura de soluciones', en: 'Solution architecture',
+    items: ['Discovery', { es: 'Levantamiento de requerimientos', en: 'Requirements gathering' },
+            { es: 'Selección de patrones', en: 'Pattern selection' },
+            { es: 'Construir, comprar o integrar', en: 'Build, buy or integrate' },
+            { es: 'Documentación funcional', en: 'Functional documentation' }, 'Runbooks']
   },
   {
     es: 'Automatización e integración', en: 'Automation and integration',
-    items: ['n8n', 'Make', 'Zapier', 'REST APIs', 'Webhooks', 'JSON', 'XML',
-            { es: 'Integraciones end-to-end', en: 'End-to-end integrations' }]
+    items: [{ es: 'n8n (self-hosted en Docker)', en: 'n8n (self-hosted on Docker)' }, 'Make', 'Zapier',
+            'REST APIs', 'Webhooks', 'JSON', { es: 'Integraciones end-to-end', en: 'End-to-end integrations' },
+            { es: 'Power Platform (académico)', en: 'Power Platform (academic)' }]
   },
   {
-    es: 'Inteligencia artificial', en: 'Artificial intelligence',
-    items: [{ es: 'IA generativa', en: 'Generative AI' }, { es: 'Agentes de IA', en: 'AI agents' },
-            'LLM', 'RAG', 'Model Context Protocol', 'Prompt Engineering',
-            'ChatGPT', 'Claude', 'Gemini', 'Claude Code', 'OpenAI Codex', 'Copilot 365']
+    es: 'IA generativa, agentes y RAG', en: 'Generative AI, agents and RAG',
+    items: ['Gemini API', 'OpenAI GPT API', 'Embeddings', { es: 'Supabase (base vectorial)', en: 'Supabase (vector database)' },
+            { es: 'Agentes de IA', en: 'AI agents' }, 'LLM', 'RAG', 'Prompt Engineering',
+            'Microsoft Copilot', 'Claude', 'ChatGPT']
   },
   {
-    es: 'Datos y medición', en: 'Data and measurement',
-    items: ['Looker Studio', 'Google Analytics 4', 'Google Tag Manager', 'Microsoft Clarity', 'SQL',
-            'Marketing Intelligence', 'ROI / ROAS']
+    es: 'Gobierno, calidad y DevOps', en: 'Governance, quality and DevOps',
+    items: [{ es: 'Ambientes dev / prod', en: 'Dev / prod environments' },
+            { es: 'Gestión de secretos (.env)', en: 'Secrets management (.env)' },
+            'Human-in-the-loop', { es: 'Validación de salidas de IA', en: 'AI output validation' },
+            { es: 'Manejo de errores y alertas', en: 'Error handling and alerts' },
+            { es: 'Pruebas smoke y UAT', en: 'Smoke testing and UAT' }, 'Git', 'GitHub', 'Docker']
   },
   {
-    es: 'Gestión y desarrollo web', en: 'Management and web development',
-    items: [{ es: 'Levantamiento de requerimientos', en: 'Requirements gathering' },
-            { es: 'Documentación funcional', en: 'Functional documentation' },
-            'Scrum', 'Kanban', 'Jira', 'WordPress', 'HTML / CSS / JS', 'Figma', 'GitHub']
+    es: 'Plataformas empresariales y CRM', en: 'Enterprise platforms and CRM',
+    items: ['Salesforce CRM', 'Salesforce Marketing Cloud', 'HubSpot CRM', 'Adobe Marketo', 'Mailchimp']
+  },
+  {
+    es: 'Datos y desarrollo', en: 'Data and development',
+    items: ['Looker Studio', 'Tableau', 'GA4', 'Microsoft Clarity', 'SQL', 'Python', 'JavaScript', 'PHP', 'HTML / CSS',
+            { es: 'Desarrollo asistido por IA (Claude Code, Codex)', en: 'AI-assisted development (Claude Code, Codex)' }]
   }
 ];
 /* ===================== FIN DE SKILLS ===================== */
@@ -932,7 +958,7 @@ var EDUCACION = [
     destacado: true
   },
   {
-    titulo: 'Marketing',
+    titulo: { es: 'Bachillerato en Marketing', en: 'Bachelor’s Degree in Marketing' },
     institucion: 'Universidad San Marcos (USAM)',
     anio: '2025'
   },
@@ -951,12 +977,12 @@ var EDUCACION = [
    anio:   opcional; si no lo pones, no se muestra
    ===================================================================== */
 var CERTIFICACIONES = [
-  { titulo: 'AI Associate', emisor: 'Salesforce' },
+  { titulo: 'Salesforce Certified AI Associate', emisor: 'Salesforce' },
   { titulo: { es: 'Automatizaciones Low-Code con n8n', en: 'Low-Code Automation with n8n' }, emisor: 'Platzi' },
   { titulo: 'Young Executives Program', emisor: 'INCAE Business School' },
   {
-    titulo: { es: 'Liderazgo para Equipos de Alto Desempeño, Herramientas para el Alto Desempeño y Liderazgo de Alto Impacto en Tiempos de Cambio',
-              en: 'High-Performance Team Leadership, Tools for High Performance, and High-Impact Leadership in Times of Change' },
+    titulo: { es: 'Liderazgo para Equipos de Alto Desempeño, Herramientas para el Alto Desempeño y Liderazgo de Alto Impacto en Tiempos de Cambios',
+              en: 'Leadership for High-Performance Teams, Tools for High Performance, and High-Impact Leadership in Times of Change' },
     emisor: 'INCAE Business School'
   }
 ];
@@ -973,13 +999,13 @@ var CERTIFICACIONES = [
 
   var META = {
     es: {
-      title: 'Anderson R. | Marketing Operations, CRM y automatización con IA',
-      desc: 'Anderson R.: Marketing Operations y MarTech. CRM (Salesforce, HubSpot, Marketo), integraciones con n8n, Make y Zapier, e IA aplicada a marketing y ventas.',
+      title: 'Anderson R. | IA aplicada y automatización',
+      desc: 'Anderson R.: IA aplicada, automatización e integración de sistemas. Arquitectura con n8n y APIs, IA generativa, agentes y RAG, con criterios de producción y human-in-the-loop.',
       nav: 'Secciones', themeToDark: 'Cambiar a modo oscuro', themeToLight: 'Cambiar a modo claro'
     },
     en: {
-      title: 'Anderson R. | Marketing Operations, CRM & AI Automation',
-      desc: 'Anderson R.: Marketing Operations and MarTech. CRM (Salesforce, HubSpot, Marketo), integrations with n8n, Make and Zapier, and AI applied to marketing and sales.',
+      title: 'Anderson R. | Applied AI & Automation',
+      desc: 'Anderson R.: applied AI, automation and systems integration. Architecture with n8n and APIs, generative AI, agents and RAG, with production standards and human-in-the-loop.',
       nav: 'Sections', themeToDark: 'Switch to dark mode', themeToLight: 'Switch to light mode'
     }
   };
@@ -988,6 +1014,7 @@ var CERTIFICACIONES = [
     'skip': 'Skip to content',
     'nav.results': 'Results',
     'nav.what': 'What I do',
+    'nav.projects': 'AI projects',
     'nav.stack': 'Stack',
     'nav.edu': 'Education',
     'cta.writeShort': 'Message me on',
@@ -995,101 +1022,105 @@ var CERTIFICACIONES = [
     'cta.results': 'See results',
     'cta.write': 'Message me on LinkedIn',
 
-    'hero.role': 'Marketing Operations, CRM and AI automation',
-    'hero.lead': 'I connect marketing, sales and operations into <strong>one system</strong>: CRM, integrations and AI to capture and convert more leads with less manual work and lower technology spend.',
+    'hero.role': 'Applied AI, automation and technical leadership',
+    'hero.lead': 'I take AI and automation <strong>from pilot to production</strong>: I design the architecture, integrate the systems and run each solution with the controls needed to trust it.',
 
-    'pipe.title': 'How I connect a marketing stack',
-    'pipe.live': 'Syncing',
-    'pipe.desc': 'Diagram: website, campaigns, email and webinars flow through n8n, Make and APIs into the CRM, where leads are scored, nurtured and handed off to sales.',
-    'pipe.web': 'Website',
-    'pipe.ads': 'Campaigns',
-    'pipe.auto': 'Automation',
-    'pipe.score': 'Scoring',
-    'pipe.nurt': 'Nurturing',
-    'pipe.sales': 'To sales',
-    'pipe.f1': 'data sources in a single view',
-    'pipe.f2n': '2,000+',
-    'pipe.f2': 'leads per month unified',
-    'pipe.f3': 'time to first follow-up',
+    'pipe.title': 'How I take an AI solution to production',
+    'pipe.live': 'In production',
+    'pipe.desc': 'Diagram: CRM and ERP, documents, forms and external APIs flow through n8n, Docker and webhooks into generative AI models, with human validation and alerts before reaching production.',
+    'pipe.docs': 'Documents',
+    'pipe.forms': 'Forms',
+    'pipe.orch': 'Orchestration',
+    'pipe.ai': 'AI',
+    'pipe.hitl': 'Validation',
+    'pipe.alerts': 'Alerts',
+    'pipe.prod': 'Production',
+    'pipe.f1': 'data sources into a single source of truth',
+    'pipe.f2': 'separate environments, secrets and alerts',
+    'pipe.f3': 'time per task with generative AI',
 
     'f1.n': '5+ years',
-    'f1.t': 'in Marketing Operations and MarTech',
+    'f1.t': 'in automation, integration and applied AI',
     'f2.t': 'in licensing and technology vendor spend',
     'f3.n': '40 h/mo',
     'f3.t': 'of manual work removed through automation',
-    'f4.n': 'Master’s',
-    'f4.t': 'in AI Agents and Process Hyperautomation',
+    'f4.n': 'Team of 3',
+    'f4.t': 'led technically, plus Salesforce vendors',
 
     'res.title': 'Results you can measure',
-    'res.intro': 'Every project starts with a business question and ends with a number. Here are some of them, from higher education and financial services.',
+    'res.intro': 'Every solution starts with a business problem and ends in production, backed by a number. Here are some examples from financial services and higher education.',
     'm1.h': 'Annual spend on software licenses and technology vendors',
-    'm1.p': 'I integrated 5 marketing tools with HubSpot CRM using n8n, Zapier, APIs and webhooks, and removed overlapping licenses.',
-    'm2.h': 'Time to first sales follow-up',
-    'm2.p': 'From 48 to 24 hours, with 5 automated flows in Salesforce CRM from first contact to enrollment.',
-    'm3.h': 'Time per task with generative AI',
-    'm3.p': 'Segmentation, reporting and communications that took 1 hour now take 20 minutes.',
-    'm4.h': 'Open rate in optimized segments',
-    'm4.p': 'From 7% to 10%, after redesigning segmentation with 5 lead nurturing and lead scoring workflows in HubSpot.',
-    'm5.h': 'MQL to SQL conversion',
-    'm5.p': 'Across omnichannel campaigns in Adobe Marketo and Salesforce Marketing Cloud for 15+ academic programs.',
-    'm6.h': 'Advertising agency spend',
-    'm6.p': 'With a marketing intelligence dashboard in Looker Studio that commercial leadership uses to decide where to invest.',
+    'm1.p': 'I proposed and defended an integrate-instead-of-buy decision to leadership, replacing 5 tools with HubSpot CRM integrations built on n8n, Zapier, APIs and webhooks.',
+    'm2.h': 'Time per task with generative AI',
+    'm2.p': '2 automations on the Gemini API with structured JSON outputs and human-in-the-loop validation: segmentation, reporting and communications went from 1 hour to 20 minutes.',
+    'm3.h': 'Data sources unified into a single source of truth',
+    'm3.p': 'I designed the integration architecture that brings 3 data sources and 2,000+ leads per month into one view on HubSpot CRM.',
+    'm4.h': 'Response time of an automated process',
+    'm4.p': 'From 48 to 24 hours for first prospect follow-up, with 5 automated Salesforce CRM workflows from first contact to enrollment.',
     'w.credix': 'Credix, fintech',
     'w.incae': 'INCAE Business School, higher education',
     'lbl.before': 'Before',
     'lbl.after': 'After',
     'v1.n': '40 h',
-    'v1.t': 'of manual work removed every month',
-    'v2.n': '2,000+',
-    'v2.t': 'leads per month unified in HubSpot',
-    'v3.n': '800+',
-    'v3.t': 'leads per month from omnichannel campaigns',
-    'v4.n': '50+',
-    'v4.t': 'marketing, sales and operations users supported',
+    'v1.t': 'of manual work removed every month with 4 automations',
+    'v2.t': 'integrations across enterprise platforms',
+    'v3.n': '50+',
+    'v3.t': 'users on the platforms my team ran',
+    'v4.t': 'websites integrated with the backend through n8n',
 
     'do.title': 'What I do',
-    'do.intro': 'When tools don’t talk to each other, you lose leads, time and budget. My job is to make the whole ecosystem work as one system, so every decision is made with reliable data.',
-    'do1.h': 'CRM and marketing automation',
-    'do1.p': 'I run and evolve the CRM as the single source of truth: lead management, scoring, nurturing and the end-to-end customer journey.',
-    'do2.h': 'Integrations and hyperautomation',
-    'do2.p': 'I connect platforms to remove manual tasks, so marketing, sales and operations work on the same data flow.',
-    'do3.h': 'AI applied to real processes',
-    'do3.p': 'I bring generative AI and AI agents into segmentation, reporting and communications, always with a person validating what matters.',
-    'do4.h': 'Data to guide investment',
-    'do4.p': 'I build marketing intelligence dashboards with conversion, cost per lead and campaign performance, so leadership invests where it works.',
-    't.agents': 'AI agents',
+    'do.intro': 'Many companies have already tried AI, but few have it running in production, integrated with their systems and with proper controls. That’s where I work.',
+    'do1.h': 'Solution architecture and integration',
+    'do1.p': 'I gather requirements with process owners, choose the right pattern (workflow, integration, low-code, generative AI or RAG) and decide when to build, buy or integrate.',
+    'do2.h': 'Generative AI, agents and RAG',
+    'do2.p': 'I bring language models into real processes with structured outputs, knowledge retrieval and a person validating what matters.',
+    'do3.h': 'Automation with production standards',
+    'do3.p': 'Separate development and production environments, secrets management, error handling and alerts, smoke testing and UAT, and versioned runbooks, in coordination with cybersecurity and IT.',
+    'do4.h': 'Technical leadership',
+    'do4.p': 'I led a team of 3 and managed vendors building on Salesforce: validating the quality of their deliverables, their UAT and their production releases.',
+    't.vendors': 'Vendor management',
 
     'how.title': 'How I work',
-    'how.intro': 'I move comfortably between business and technology. Order matters: the problem first, then the tool.',
-    's1.h': 'Understand the process',
-    's1.p': 'I map how it works today and where value leaks: leads, time or budget.',
-    's2.h': 'Turn it into requirements',
-    's2.p': 'I translate it into flows and functional documentation that business and tech read the same way.',
-    's3.h': 'Automate and integrate',
-    's3.p': 'I build with APIs, webhooks, n8n, Make or Zapier and measure the impact on time, cost and conversion.',
-    's4.h': 'Drive adoption',
-    's4.p': 'I work with teams until the tools are actually used day to day.',
+    'how.intro': 'I move comfortably between business and technology. Order matters: the problem first, then the pattern, and the tool last.',
+    's1.h': 'Discovery',
+    's1.p': 'I understand the process with its owners and define what needs solving and how it will be measured.',
+    's2.h': 'Architecture',
+    's2.p': 'I choose the pattern and decide whether to build, buy or integrate, with cost and maintenance in mind.',
+    's3.h': 'Build and test',
+    's3.p': 'I build in development, with protected secrets and error handling, and go through smoke testing and UAT before production.',
+    's4.h': 'Operate and improve',
+    's4.p': 'Alerts, versioned runbooks, incident resolution and measurement of the real benefit.',
 
+    'proj.title': 'AI and automation projects',
+    'proj.intro': 'Projects from my Master’s in AI Agents and Process Hyperautomation, where I explored patterns that complement my production work.',
+    'proj.tag': 'Academic project',
+    'proj.tag2': 'Capstone project',
+    'p1.h': 'RAG knowledge retrieval assistant',
+    'p1.p': 'An assistant that answers questions from a knowledge base, orchestrated in n8n, with Supabase as the vector database and OpenAI embeddings. I evaluated answer quality through comparative tests of model temperature.',
+    'p2.h': 'Document management with Power Platform',
+    'p2.p': 'Document management automation for a business case with Power Automate, Power Apps and Dataverse, plus Microsoft Copilot and alerts to the internal team via Microsoft Teams.',
+    'p3.h': 'AI-powered customer onboarding for a logistics company',
+    'p3.p': 'Customer onboarding automation, from receiving customer information to registering it in the ERP, with n8n as the orchestrator, the OpenAI GPT API and Odoo.',
 
     'stack.title': 'Stack and skills',
-    'stack.intro': 'The platforms and methods I work with every day.',
+    'stack.intro': 'The platforms, practices and tools I work with.',
 
     'free.title': 'I also take on freelance work',
     'free.intro': 'In my free time, every now and then, I help companies streamline their processes, apply AI and build their websites and web experiences.',
     'free1.h': 'Processes and automation',
-    'free1.p': 'I map how your team works and automate the repetitive parts with n8n, Make or Zapier, connected to your CRM.',
+    'free1.p': 'I map how your team works and automate the repetitive parts with n8n, Make or Zapier, connected to the systems you already use.',
     'free2.h': 'Applied AI',
-    'free2.p': 'Agents and generative AI workflows for reporting, segmentation or customer service, with a person validating what matters.',
+    'free2.p': 'Generative AI workflows and assistants built on your own knowledge (RAG), with a person validating what matters.',
     'free3.h': 'Websites and web experiences',
-    'free3.p': 'WordPress or custom-built sites that are fast, measurable and integrated with your marketing tools.',
+    'free3.p': 'WordPress or custom-built sites that are fast, measurable and integrated with your tools and backend.',
     'free.note': 'Have a project in mind? Message me on LinkedIn and let’s talk.',
 
     'edu.title': 'Education',
-    'edu.intro': 'A foundation in web development and marketing, and a master’s degree focused on AI agents and process automation.',
+    'edu.intro': 'A master’s degree focused on AI agents and process automation, built on a foundation in web development and marketing.',
     'edu.h1': 'Degrees',
     'edu.h2': 'Certifications',
 
-    'end.title': 'Could your marketing and sales stack perform better?',
+    'end.title': 'Does your team need to take AI to production?',
     'end.p': 'Let’s talk. My full background is on LinkedIn, and it’s the fastest way to reach me.'
   };
 
@@ -1147,7 +1178,7 @@ var CERTIFICACIONES = [
     themeBtn.setAttribute('aria-label', dark ? META[current].themeToLight : META[current].themeToDark);
   }
 
-  function setLang(lang, persist) {
+  function setLang(lang) {
     current = lang === 'en' ? 'en' : 'es';
     var dict = current === 'en' ? EN : ES;
     nodes.forEach(function (el) {
